@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Quest 02: SSAA: Structure-Conditioned Sparse Attention (cleared)">
+<defs>
+  <pattern id="ht" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5.5" cy="5.5" r="2.3" fill="#FF7A1A"/>
+  </pattern>
+  <radialGradient id="htmask" cx="1" cy="0" r=".8">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
+  <mask id="htm"><rect width="1200" height="190" fill="url(#htmask)"/></mask>
+  <clipPath id="c"><rect x="2" y="2" width="1188" height="178" rx="10"/></clipPath>
+</defs>
+<rect x="10" y="10" width="1188" height="178" rx="10" fill="#FF7A1A"/>
+<rect x="2" y="2" width="1188" height="178" rx="10" fill="#11172E"/>
+<g clip-path="url(#c)">
+  <rect width="1200" height="190" fill="url(#ht)" mask="url(#htm)" opacity=".45"/>
+  <line x1="0" y1="32" x2="127" y2="32" stroke="#FF7A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.23"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.98s" begin="-0.51s" repeatCount="indefinite"/></line><line x1="0" y1="129" x2="122" y2="129" stroke="#FF7A1A" stroke-width="2.2" stroke-linecap="round" opacity="0.27"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.56s" begin="-1.22s" repeatCount="indefinite"/></line><line x1="0" y1="33" x2="75" y2="33" stroke="#FF7A1A" stroke-width="1.7" stroke-linecap="round" opacity="0.23"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="2.28s" begin="-1.84s" repeatCount="indefinite"/></line><line x1="0" y1="113" x2="66" y2="113" stroke="#FF7A1A" stroke-width="2.1" stroke-linecap="round" opacity="0.20"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.86s" begin="-1.21s" repeatCount="indefinite"/></line><line x1="0" y1="34" x2="87" y2="34" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.44"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.30s" begin="-0.52s" repeatCount="indefinite"/></line><line x1="0" y1="169" x2="98" y2="169" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" opacity="0.36"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.93s" begin="-0.22s" repeatCount="indefinite"/></line>
+  <polygon points="2,2 190,2 160,180 2,180" fill="#FF7A1A"/>
+  <polygon points="190,2 204,2 174,180 160,180" fill="#F8FAFC"/>
+  <text x="26" y="58" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="15" letter-spacing="3" fill="#0B0F1F">QUEST</text>
+  <text x="22" y="150" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="96" fill="#0B0F1F">02</text>
+</g>
+<rect x="2" y="2" width="1188" height="178" rx="10" fill="none" stroke="#F8FAFC" stroke-width="3"/>
+<text x="236" y="64" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="27" fill="#F8FAFC">SSAA: Structure-Conditioned Sparse Attention</text>
+<text x="236" y="104" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16.5" fill="#9AA4BF">No in-domain gain, but better cross-domain transfer: trained on arXiv CS,</text><text x="236" y="127" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16.5" fill="#9AA4BF">tested on PubMed, and the effect grows with domain distance.</text>
+<rect x="236.0" y="146" width="77.2" height="28" rx="14.0" fill="#9AA4BF" fill-opacity="0.10" stroke="#9AA4BF" stroke-opacity="0.55"/><text x="274.6" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9AA4BF">PyTorch</text><rect x="321.2" y="146" width="143.1" height="28" rx="14.0" fill="#9AA4BF" fill-opacity="0.10" stroke="#9AA4BF" stroke-opacity="0.55"/><text x="392.8" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9AA4BF">Sparse attention</text><rect x="472.4" y="146" width="106.5" height="28" rx="14.0" fill="#9AA4BF" fill-opacity="0.10" stroke="#9AA4BF" stroke-opacity="0.55"/><text x="525.6" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9AA4BF">206M params</text>
+<g transform="translate(1040 70) rotate(-7)">
+  <rect x="-88" y="-24" width="176" height="42" rx="6" fill="#0B0F1F" stroke="#FF7A1A" stroke-width="3.5"/>
+  <text x="0" y="6" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="#FF7A1A">CLEARED</text>
+  <animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.8s" additive="sum" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+</g>
+<text x="1040" y="138" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#FF7A1A">−12.3%</text>
+<text x="1040" y="160" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#9AA4BF">PubMed perplexity</text>
+</svg>
