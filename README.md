@@ -118,8 +118,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iUtsa/iUtsa/output/snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/iUtsa/iUtsa/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-dark.svg">
+    <img src="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-light.svg" alt="My contribution calendar for the last year" width="100%">
   </picture>
 </p>
 

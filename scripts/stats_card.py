@@ -41,6 +41,8 @@ def load(path: str) -> dict:
         repos=repos["totalCount"],
         stars=sum(r["stargazerCount"] for r in repos["nodes"]),
         langs=[(n, v / total, colors[n]) for n, v in top],
+        weeks=[[(d["contributionLevel"], d["contributionCount"], d["date"]) for d in w["contributionDays"]]
+               for w in c["contributionCalendar"]["weeks"]],
     )
 
 
@@ -100,13 +102,71 @@ def card(s: dict, theme: str) -> str:
 """
 
 
+LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+
+
+def calendar(s: dict, theme: str) -> str:
+    """Contribution grid with a heartbeat-coloured scan line sweeping across it."""
+    t = THEMES[theme]
+    cell, gap = 16, 4
+    weeks = s["weeks"]
+    gw = len(weeks) * (cell + gap) - gap
+    W, H = 1200, 250
+    ox, oy = (W - gw) / 2, 76
+    opac = [0, .3, .5, .75, 1]
+    cells = ""
+    for wi, week in enumerate(weeks):
+        for level, count, date in week:
+            wd = dt.date.fromisoformat(date).isoweekday() % 7
+            x, y = ox + wi * (cell + gap), oy + wd * (cell + gap)
+            lv = LEVELS.index(level) if level in LEVELS else 0
+            if lv == 0:
+                cells += f'<rect x="{x:.0f}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="{t["line"]}"/>'
+            else:
+                cells += (f'<rect x="{x:.0f}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="url(#g)" '
+                          f'fill-opacity="{opac[lv]}"><title>{count} on {date}</title></rect>')
+    months, last = "", None
+    for wi, week in enumerate(weeks):
+        m = dt.date.fromisoformat(week[0][2]).strftime("%b")
+        if m != last and wi < len(weeks) - 2:
+            months += (f'<text x="{ox + wi * (cell + gap):.0f}" y="{oy - 12}" font-family="{MONO}" '
+                       f'font-size="11" fill="{t["muted"]}">{m}</text>')
+            last = m
+    total = sum(c for w in weeks for _, c, _ in w)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contribution calendar: {total:,} contributions in the last year">
+<defs>
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="{ox}" y1="0" x2="{ox + gw}" y2="0">
+    <stop offset="0" stop-color="{t['teal']}"/><stop offset="1" stop-color="{t['violet']}"/>
+  </linearGradient>
+  <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="{t['coral']}" stop-opacity="0"/>
+    <stop offset=".8" stop-color="{t['coral']}" stop-opacity=".22"/>
+    <stop offset="1" stop-color="{t['coral']}" stop-opacity=".9"/>
+  </linearGradient>
+  <clipPath id="grid"><rect x="{ox - 2}" y="{oy - 2}" width="{gw + 4}" height="{7 * (cell + gap)}"/></clipPath>
+</defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1.5"/>
+<text x="{ox}" y="40" font-family="{MONO}" font-size="13" letter-spacing="1.2" fill="{t['violet']}">CONTRIBUTION HEARTBEAT</text>
+<text x="{ox + gw}" y="40" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t['muted']}">{total:,} in the last year</text>
+{months}
+{cells}
+<g clip-path="url(#grid)">
+  <rect y="{oy - 2}" width="90" height="{7 * (cell + gap)}" fill="url(#scan)">
+    <animate attributeName="x" values="{ox - 90};{ox + gw};{ox + gw}" keyTimes="0;.8;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+</g>
+</svg>
+"""
+
+
 def main() -> None:
     src, out = sys.argv[1], pathlib.Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     s = load(src)
     for theme in THEMES:
         (out / f"stats-{theme}.svg").write_text(card(s, theme), encoding="utf-8")
-    print(json.dumps({k: v for k, v in s.items() if k != "langs"}), [n for n, _, _ in s["langs"]])
+        (out / f"calendar-{theme}.svg").write_text(calendar(s, theme), encoding="utf-8")
+    print(json.dumps({k: v for k, v in s.items() if k not in ("langs", "weeks")}), [n for n, _, _ in s["langs"]])
 
 
 if __name__ == "__main__":
