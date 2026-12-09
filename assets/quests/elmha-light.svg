@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Quest 03: ELMHA-AI: Alzheimer&#x27;s Language Markers (ongoing)">
+<defs>
+  <pattern id="ht" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5.5" cy="5.5" r="2.3" fill="#0891B2"/>
+  </pattern>
+  <radialGradient id="htmask" cx="1" cy="0" r=".8">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
+  <mask id="htm"><rect width="1200" height="190" fill="url(#htmask)"/></mask>
+  <clipPath id="c"><rect x="2" y="2" width="1188" height="178" rx="10"/></clipPath>
+</defs>
+<rect x="10" y="10" width="1188" height="178" rx="10" fill="#0891B2"/>
+<rect x="2" y="2" width="1188" height="178" rx="10" fill="#FFFFFF"/>
+<g clip-path="url(#c)">
+  <rect width="1200" height="190" fill="url(#ht)" mask="url(#htm)" opacity=".45"/>
+  <line x1="0" y1="41" x2="126" y2="41" stroke="#0891B2" stroke-width="1.9" stroke-linecap="round" opacity="0.21"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.96s" begin="-1.56s" repeatCount="indefinite"/></line><line x1="0" y1="140" x2="106" y2="140" stroke="#0891B2" stroke-width="1.5" stroke-linecap="round" opacity="0.15"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.81s" begin="-0.67s" repeatCount="indefinite"/></line><line x1="0" y1="106" x2="58" y2="106" stroke="#0891B2" stroke-width="1.5" stroke-linecap="round" opacity="0.22"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="2.15s" begin="-0.09s" repeatCount="indefinite"/></line><line x1="0" y1="170" x2="131" y2="170" stroke="#0891B2" stroke-width="2.1" stroke-linecap="round" opacity="0.16"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="2.25s" begin="-0.74s" repeatCount="indefinite"/></line><line x1="0" y1="92" x2="63" y2="92" stroke="#0891B2" stroke-width="1.7" stroke-linecap="round" opacity="0.20"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="2.34s" begin="-1.91s" repeatCount="indefinite"/></line><line x1="0" y1="34" x2="152" y2="34" stroke="#0891B2" stroke-width="2.0" stroke-linecap="round" opacity="0.25"><animateTransform attributeName="transform" type="translate" values="1240 0;150 0" dur="1.74s" begin="-0.85s" repeatCount="indefinite"/></line>
+  <polygon points="2,2 190,2 160,180 2,180" fill="#0891B2"/>
+  <polygon points="190,2 204,2 174,180 160,180" fill="#121218"/>
+  <text x="26" y="58" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="15" letter-spacing="3" fill="#fff">QUEST</text>
+  <text x="22" y="150" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="96" fill="#fff">03</text>
+</g>
+<rect x="2" y="2" width="1188" height="178" rx="10" fill="none" stroke="#121218" stroke-width="3"/>
+<text x="236" y="64" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="27" fill="#121218">ELMHA-AI: Alzheimer&#x27;s Language Markers</text>
+<text x="236" y="104" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16.5" fill="#5B5B66">Linguistic markers of Alzheimer&#x27;s with SNOMED CT term mapping, and a</text><text x="236" y="127" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16.5" fill="#5B5B66">caregiver-facing site that explains every output in plain language.</text>
+<rect x="236.0" y="146" width="113.8" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="292.9" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">Clinical NLP</text><rect x="357.8" y="146" width="172.4" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="444.0" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">SentenceTransformers</text><rect x="538.2" y="146" width="48.0" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="562.2" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">Web</text>
+<g transform="translate(1040 70) rotate(-7)">
+  <rect x="-88" y="-24" width="176" height="42" rx="6" fill="#FFF8EE" stroke="#0891B2" stroke-width="3.5"/>
+  <text x="0" y="6" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="#0891B2">ONGOING</text>
+  <animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.8s" additive="sum" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+</g>
+<text x="1040" y="138" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#0891B2">SNOMED</text>
+<text x="1040" y="160" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5B5B66">CT term mapping</text>
+</svg>

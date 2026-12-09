@@ -30,10 +30,20 @@
 
 ## ⚡ Current season
 
+<p align="center">
+  <a href="https://trinect.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/season-dark.svg"><img src="assets/season-light.svg" alt="Current season. Main quest: Co-founder and CTO at Trinect, leading engineering on LabSpace and PunchMan. Side quest: NLP researcher at the HEART Lab. Boss defeated: two production AI agents at Spencer's, BRD turnaround down 50% and PTO coordination down about 70%. Level up: B.S. Computer Science, Stockton University, May 2026. Open to work." width="100%"></picture></a>
+</p>
+
+<details>
+<summary>Text version</summary>
+<br>
+
 - 🚀 **Co-founder & CTO at [Trinect](https://trinect.org)**, a New Jersey software company. I lead engineering on [**LabSpace**](https://labspacetrinect.tech), a research workspace, and **PunchMan**, a kiosk time clock for shift teams.
 - 🧠 **NLP researcher at the HEART Lab, Stockton University.** Clinical NLP for dementia care, LLM agents for literature review, and structure-aware language models.
 - 🤖 **Shipped two production AI agents at Spencer's & Spirit Halloween.** A BRD agent cut documentation turnaround by **50%**, and a PTO agent cut scheduling coordination by **~70%**.
 - 🎓 **B.S. Computer Science, Stockton University** (May 2026).
+
+</details>
 
 ## 🎬 Featured episodes
 
@@ -61,18 +71,26 @@
 
 </details>
 
-## 🔬 Research
+## 🔬 Research · quest log
 
-> Language technology for health, mostly with the **HEART Lab** at Stockton University. [ORCID](https://orcid.org/0009-0008-0525-6618)
+> Language technology for health, mostly with the **HEART Lab** at Stockton University · [ORCID](https://orcid.org/0009-0008-0525-6618) · preprint [arXiv:2601.11758](https://arxiv.org/abs/2601.11758v1)
 
-| | Project | Highlights |
-|---|---|---|
-| 🧩 | [**ADRD multi-agent scoping review**](https://github.com/iUtsa/adrd-multiagent-review) | LangGraph panel of 3 reviewer agents on different models + adjudicator + verifier, measured against a 3-reviewer human gold standard of 268 articles |
-| 📐 | [**SSAA: structure-conditioned sparse attention**](https://github.com/iUtsa/ssaa-for-ScientificDoc) | No in-domain gain, but **12.3% lower perplexity** on PubMed when trained on arXiv CS, growing with domain distance |
-| 🧠 | [**ELMHA-AI**](https://github.com/iUtsa/ELMHA-AI) | Linguistic markers of Alzheimer's with SNOMED CT term mapping and a caregiver-facing site that explains the outputs |
-| 💬 | [**Early linguistic signals of anxiety**](https://github.com/iUtsa/Early-linguistic-pattern-social-socialAnxiety-post-NLP) | Preprint [arXiv:2601.11758](https://arxiv.org/abs/2601.11758v1), now being re-run under a stricter, audited protocol. Presented at the Stockton Research Symposium 2025 |
+<p align="center">
+  <a href="https://github.com/iUtsa/adrd-multiagent-review"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests/adrd-dark.svg"><img src="assets/quests/adrd-light.svg" alt="Quest 01, ongoing: ADRD multi-agent scoping review. LangGraph panel of 3 reviewer agents plus adjudicator and verifier, against a human gold standard of 268 articles." width="100%"></picture></a>
+  <a href="https://github.com/iUtsa/ssaa-for-ScientificDoc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests/ssaa-dark.svg"><img src="assets/quests/ssaa-light.svg" alt="Quest 02, cleared: SSAA structure-conditioned sparse attention. 12.3% lower PubMed perplexity than content-only attention when trained on arXiv CS." width="100%"></picture></a>
+  <a href="https://github.com/iUtsa/ELMHA-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests/elmha-dark.svg"><img src="assets/quests/elmha-light.svg" alt="Quest 03, ongoing: ELMHA-AI. Linguistic markers of Alzheimer's with SNOMED CT term mapping and a caregiver-facing site." width="100%"></picture></a>
+  <a href="https://github.com/iUtsa/Early-linguistic-pattern-social-socialAnxiety-post-NLP"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests/anxiety-dark.svg"><img src="assets/quests/anxiety-light.svg" alt="Quest 04, in revision: early linguistic signals of anxiety in sequential social-media posts, being re-run under an audited protocol." width="100%"></picture></a>
+</p>
 
 ## 🏃 Career mode
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/arnab-das-utsa-0b57a81a4/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/career-dark.svg"><img src="assets/career-light.svg" alt="Career map: stage 1 CS and Math Tutor, Stockton (2022 to 2025); stage 2 NLP Researcher, HEART Lab (2024 to now); stage 3 Data Integration Intern, Spencer's (2025); stage 4 AI Engineer Intern, Spencer's (2026), 2 AI agents shipped; stage 5 Data Analyst, OMS, Spencer's (2026); boss stage 6 Co-founder and CTO, Trinect (2026 to now)." width="100%"></picture></a>
+</p>
+
+<details>
+<summary>Text version</summary>
+<br>
 
 | When | Role | |
 |---|---|---|
@@ -82,6 +100,8 @@
 | Sep 2024 – now | **NLP Researcher**, HEART Lab, Stockton | Clinical NLP, LLM agents, language models |
 | Jun – Jul 2025 | **Data Integration Developer Intern**, Spencer's & Spirit Halloween | MuleSoft and Apache Hop pipelines, REST API proofs of concept |
 | 2022 – 2025 | **CS & Math Tutor**, Stockton University | Java, C++, DSA, calculus, discrete math |
+
+</details>
 
 ## 🎮 Skill tree
 
