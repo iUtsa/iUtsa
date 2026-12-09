@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="Pit crew: Founding Vice-President, Stockton International Student Organization; Peer Mentor, Success Scholars Program; Secretary, Bengali Student Association; off the track: photography, music and travel, from Sylhet to New Jersey.">
+<defs>
+  <pattern id="lane" width="60" height="6" patternUnits="userSpaceOnUse"><rect width="34" height="6" fill="#FFD60A"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-60 0" dur=".6s" repeatCount="indefinite"/></pattern>
+</defs>
+<polygon points="38,24 270.8,24 262.8,51 30,51" fill="#22D3EE"/><text x="150.4" y="44" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="13" letter-spacing="1.2" fill="#0B0F1F">PIT CREW · COMMUNITY</text>
+<text x="1170" y="44" text-anchor="end" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#9AA4BF">ピットクルー</text>
+<rect x="0" y="256" width="1200" height="6" fill="url(#lane)"/>
+<g transform="translate(34 74)">
+  <animateTransform attributeName="transform" type="translate" values="34 74;34 66;34 74" dur="2.2s" begin="0.00s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+  <polygon points="22,8 278,8 262,170 6,170" fill="#22D3EE"/>
+  <polygon points="16,0 272,0 256,162 0,162" fill="#11172E" stroke="#F8FAFC" stroke-width="3"/>
+  <circle cx="52" cy="46" r="27" fill="#22D3EE" stroke="#0B0F1F" stroke-width="3"/>
+  <text x="52" y="57" text-anchor="middle" font-size="29">🌍</text>
+  <text x="92" y="38" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1" fill="#22D3EE">CREW 01</text>
+  <text x="92" y="60" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="15" fill="#F8FAFC">FOUNDING VP</text>
+  <text x="24" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#F8FAFC">International Student Org.</text>
+  <text x="22" y="132" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9AA4BF">Stockton · 2022 – 2024</text>
+</g><g transform="translate(322 74)">
+  <animateTransform attributeName="transform" type="translate" values="322 74;322 66;322 74" dur="2.2s" begin="0.35s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+  <polygon points="22,8 278,8 262,170 6,170" fill="#FF3D7F"/>
+  <polygon points="16,0 272,0 256,162 0,162" fill="#11172E" stroke="#F8FAFC" stroke-width="3"/>
+  <circle cx="52" cy="46" r="27" fill="#FF3D7F" stroke="#0B0F1F" stroke-width="3"/>
+  <text x="52" y="57" text-anchor="middle" font-size="29">🤝</text>
+  <text x="92" y="38" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1" fill="#FF3D7F">CREW 02</text>
+  <text x="92" y="60" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="15" fill="#F8FAFC">PEER MENTOR</text>
+  <text x="24" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#F8FAFC">Success Scholars Program</text>
+  <text x="22" y="132" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9AA4BF">Stockton · 2022 – 2024</text>
+</g><g transform="translate(610 74)">
+  <animateTransform attributeName="transform" type="translate" values="610 74;610 66;610 74" dur="2.2s" begin="0.70s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+  <polygon points="22,8 278,8 262,170 6,170" fill="#FF7A1A"/>
+  <polygon points="16,0 272,0 256,162 0,162" fill="#11172E" stroke="#F8FAFC" stroke-width="3"/>
+  <circle cx="52" cy="46" r="27" fill="#FF7A1A" stroke="#0B0F1F" stroke-width="3"/>
+  <text x="52" y="57" text-anchor="middle" font-size="29">🎵</text>
+  <text x="92" y="38" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1" fill="#FF7A1A">CREW 03</text>
+  <text x="92" y="60" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="15" fill="#F8FAFC">SECRETARY</text>
+  <text x="24" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#F8FAFC">Bengali Student Association</text>
+  <text x="22" y="132" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9AA4BF">Stockton · 2023 – 2024</text>
+</g><g transform="translate(898 74)">
+  <animateTransform attributeName="transform" type="translate" values="898 74;898 66;898 74" dur="2.2s" begin="1.05s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+  <polygon points="22,8 278,8 262,170 6,170" fill="#FFD60A"/>
+  <polygon points="16,0 272,0 256,162 0,162" fill="#11172E" stroke="#F8FAFC" stroke-width="3"/>
+  <circle cx="52" cy="46" r="27" fill="#FFD60A" stroke="#0B0F1F" stroke-width="3"/>
+  <text x="52" y="57" text-anchor="middle" font-size="29">📷</text>
+  <text x="92" y="38" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1" fill="#FFD60A">CREW 04</text>
+  <text x="92" y="60" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="15" fill="#F8FAFC">OFF THE TRACK</text>
+  <text x="24" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#F8FAFC">Photography, music &amp; travel</text>
+  <text x="22" y="132" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9AA4BF">Sylhet → New Jersey</text>
+</g>
+</svg>

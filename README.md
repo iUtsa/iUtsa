@@ -148,11 +148,23 @@
 
 ## 🏆 Trophies & community
 
+<p align="center">
+  <a href="https://devpost.com/software/edith-brshpa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/trophies-dark.svg"><img src="assets/trophies-light.svg" alt="Trophy room: Arnab on the first-place podium beside a gold trophy for HackHarvard 2023, Best API Integration (Edith GPT). Second place: Stockton Research Symposium 2025 presenter. Third place: Trackthon 2020 top-10 finalist at BRAC University. Hall of fame: NHSPC 2017 top 20 in Bangladesh." width="100%"></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/pitcrew-dark.svg"><img src="assets/pitcrew-light.svg" alt="Pit crew: Founding Vice-President, Stockton International Student Organization; Peer Mentor, Success Scholars Program; Secretary, Bengali Student Association; off the track: photography, music and travel, from Sylhet to New Jersey." width="100%"></picture>
+</p>
+
+<details>
+<summary>Text version</summary>
+<br>
+
 - 🥇 **HackHarvard 2023**, Best API Integration ([Edith GPT](https://devpost.com/software/edith-brshpa))
 - 🎤 **Stockton Research Symposium 2025**, research presenter
 - 🏅 **Trackthon 2020**, top-10 finalist, BRAC University, Dhaka · **NHSPC 2017**, top 20 nationwide, Bangladesh
 - 🌍 Founding Vice-President, Stockton International Student Organization · Peer Mentor, Success Scholars Program
 - 📷 Off the keyboard: photography ([@arnabs_eyes](https://www.instagram.com/arnabs_eyes/)), music and travel. From Sylhet to New Jersey.
+- 🎵 Secretary, Stockton Bengali Student Association (2023 – 2024)
+
+</details>
 
 <br>
 
