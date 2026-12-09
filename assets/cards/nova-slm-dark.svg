@@ -1,28 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="NOVA-SLM">
 <defs>
-  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="clip"><rect x="1" y="1" width="598" height="318" rx="18"/></clipPath>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#A78BFA" stop-opacity="0"/><stop offset=".5" stop-color="#A78BFA" stop-opacity="0.1"/>
-    <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="1" cy="0" r=".9">
-    <stop offset="0" stop-color="#A78BFA" stop-opacity=".13"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+  <radialGradient id="htmask" cx="1" cy="0" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </radialGradient>
+  <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.1" fill="#FF3D7F"/>
+  </pattern>
+  <mask id="htm"><rect width="600" height="320" fill="url(#htmask)"/></mask>
+  <clipPath id="clip"><rect x="2" y="2" width="588" height="308" rx="10"/></clipPath>
 </defs>
-<rect x="1" y="1" width="598" height="318" rx="18" fill="#0F1520" stroke="#1E2733" stroke-width="1.5"/>
-<rect x="1" y="1" width="598" height="318" rx="18" fill="url(#glow)"/>
-<g clip-path="url(#clip)"><rect x="-300" y="-100" width="160" height="520" fill="url(#sheen)" transform="rotate(20 300.0 160.0)">
-  <animate attributeName="x" values="-300;800;800" keyTimes="0;.35;1" dur="7s" begin="4.4s" repeatCount="indefinite"/></rect></g>
-<rect x="36" y="1" width="220" height="3" fill="url(#bar)">
-  <animate attributeName="width" values="60;260;60" dur="6s" begin="4.4s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></rect>
-<circle cx="560" cy="46" r="4" fill="#A78BFA"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" begin="4.4s" repeatCount="indefinite"/></circle>
-<text x="36" y="50" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#A78BFA">AI / ML · HUGGING FACE</text>
-<text x="546" y="52" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#8B949E">↗</text>
-<text x="35" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="750" letter-spacing="-.4" fill="#E6EDF3">NOVA-SLM</text>
-<text x="36" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#8B949E">A scientific small language model, pretrained</text><text x="36" y="153" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#8B949E">and instruction-tuned for scientific text, and</text><text x="36" y="178" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#8B949E">published on Hugging Face.</text>
-<text x="36" y="236" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-size="26" font-weight="800" fill="#A78BFA">204M</tspan><tspan dx="12" font-size="14" fill="#8B949E">parameters · solo build</tspan></text>
-<rect x="36.0" y="266" width="77.2" height="28" rx="14.0" fill="#8B949E" fill-opacity="0.10" stroke="#8B949E" stroke-opacity="0.55"/><text x="74.6" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8B949E">PyTorch</text><rect x="121.2" y="266" width="113.8" height="28" rx="14.0" fill="#8B949E" fill-opacity="0.10" stroke="#8B949E" stroke-opacity="0.55"/><text x="178.2" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8B949E">Transformers</text><rect x="243.1" y="266" width="106.5" height="28" rx="14.0" fill="#8B949E" fill-opacity="0.10" stroke="#8B949E" stroke-opacity="0.55"/><text x="296.3" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8B949E">Pretraining</text>
+<rect x="10" y="10" width="588" height="308" rx="10" fill="#FF3D7F"/>
+<rect x="2" y="2" width="588" height="308" rx="10" fill="#11172E"/>
+<g clip-path="url(#clip)">
+  <rect width="600" height="320" fill="url(#ht)" mask="url(#htm)" opacity=".5"/>
+  <g><line x1="0" y1="192" x2="169" y2="192" stroke="#FF3D7F" stroke-width="2.7" stroke-linecap="round" opacity=".5"/><line x1="0" y1="275" x2="169" y2="275" stroke="#FF3D7F" stroke-width="2.9" stroke-linecap="round" opacity=".5"/><line x1="0" y1="38" x2="136" y2="38" stroke="#FF3D7F" stroke-width="2.9" stroke-linecap="round" opacity=".5"/><line x1="0" y1="199" x2="188" y2="199" stroke="#FF3D7F" stroke-width="1.7" stroke-linecap="round" opacity=".5"/><line x1="0" y1="152" x2="110" y2="152" stroke="#FF3D7F" stroke-width="2.3" stroke-linecap="round" opacity=".5"/>
+    <animateTransform attributeName="transform" type="translate" values="640 0;-260 0;-260 0" keyTimes="0;.18;1" dur="6s" begin="4.0s" repeatCount="indefinite"/>
+  </g>
+  <text x="566" y="292" text-anchor="end" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="96" fill="none" stroke="#FF3D7F" stroke-width="2" opacity=".28">05</text>
+</g>
+<rect x="2" y="2" width="588" height="308" rx="10" fill="none" stroke="#F8FAFC" stroke-width="3"/>
+<polygon points="38,30 256.76,30 248.76000000000002,55 30,55" fill="#FF3D7F"/><text x="143.4" y="48" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#0B0F1F">AI / ML · HUGGING FACE</text>
+<g font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" fill="#F8FAFC"><text x="564" y="52" text-anchor="end" font-size="20">▶
+  <animate attributeName="fill" values="#F8FAFC;#FF3D7F;#F8FAFC" dur="1.8s" begin="4.0s" repeatCount="indefinite"/></text></g>
+<text x="36" y="103" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="28" letter-spacing="-.5" fill="#F8FAFC" transform="skewX(-6) translate(10 0)">NOVA-SLM</text>
+<text x="34" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#9AA4BF">A scientific small language model, pretrained</text><text x="34" y="165" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#9AA4BF">and instruction-tuned for scientific text, and</text><text x="34" y="190" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#9AA4BF">published on Hugging Face.</text>
+<text x="34" y="242" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900"><tspan font-size="28" font-style="italic" fill="#FF3D7F">204M</tspan><tspan dx="18" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#9AA4BF">parameters · solo build</tspan></text>
+<rect x="34.0" y="262" width="77.2" height="28" rx="14.0" fill="#9AA4BF" fill-opacity="0.10" stroke="#9AA4BF" stroke-opacity="0.55"/><text x="72.6" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9AA4BF">PyTorch</text><rect x="119.2" y="262" width="113.8" height="28" rx="14.0" fill="#9AA4BF" fill-opacity="0.10" stroke="#9AA4BF" stroke-opacity="0.55"/><text x="176.2" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9AA4BF">Transformers</text><rect x="241.1" y="262" width="106.5" height="28" rx="14.0" fill="#9AA4BF" fill-opacity="0.10" stroke="#9AA4BF" stroke-opacity="0.55"/><text x="294.3" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9AA4BF">Pretraining</text>
 </svg>

@@ -1,41 +1,41 @@
 <a href="https://www.iutsa.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Memoji of Arnab waving inside a glowing portal. Arnab Das Utsa: I build AI agents and research tools, and study the language of health." width="100%">
+    <img src="assets/header-light.svg" alt="Anime-style title card: Arnab's memoji waving in front of manga focus lines. Arnab Das Utsa, AI Engineer, NLP researcher, co-founder and CTO of Trinect." width="100%">
   </picture>
 </a>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=2800&pause=1200&color=2DD4BF&center=true&vCenter=true&width=760&height=36&lines=AI+agents+that+remove+real+business+work;Clinical+NLP+%2B+LLM+agents+%40+HEART+Lab;Co-founder+%26+CTO+%40+Trinect;Open+to+full-time+AI+%2F+ML+roles+in+the+US">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=2800&pause=1200&color=0D9488&center=true&vCenter=true&width=760&height=36&lines=AI+agents+that+remove+real+business+work;Clinical+NLP+%2B+LLM+agents+%40+HEART+Lab;Co-founder+%26+CTO+%40+Trinect;Open+to+full-time+AI+%2F+ML+roles+in+the+US" alt="AI agents that remove real business work. Clinical NLP and LLM agents at HEART Lab. Co-founder and CTO at Trinect. Open to full-time AI / ML roles in the US.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=2800&pause=1200&color=FF7A1A&center=true&vCenter=true&width=760&height=36&lines=AI+agents+that+remove+real+business+work;Clinical+NLP+%2B+LLM+agents+%40+HEART+Lab;Co-founder+%26+CTO+%40+Trinect;Open+to+full-time+AI+%2F+ML+roles+in+the+US">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=2800&pause=1200&color=EA580C&center=true&vCenter=true&width=760&height=36&lines=AI+agents+that+remove+real+business+work;Clinical+NLP+%2B+LLM+agents+%40+HEART+Lab;Co-founder+%26+CTO+%40+Trinect;Open+to+full-time+AI+%2F+ML+roles+in+the+US" alt="AI agents that remove real business work. Clinical NLP and LLM agents at HEART Lab. Co-founder and CTO at Trinect. Open to full-time AI / ML roles in the US.">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://www.iutsa.com"><img src="https://img.shields.io/badge/iutsa.com-0A0E14?style=for-the-badge&logo=googlechrome&logoColor=2DD4BF" alt="Website"></a>
+  <a href="https://www.iutsa.com"><img src="https://img.shields.io/badge/iutsa.com-0A0E14?style=for-the-badge&logo=googlechrome&logoColor=22D3EE" alt="Website"></a>
   <a href="https://www.linkedin.com/in/arnab-das-utsa-0b57a81a4/"><img src="https://img.shields.io/badge/LinkedIn-0A0E14?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNCIgZmlsbD0iIzVFQThGRiIvPjx0ZXh0IHg9IjEyIiB5PSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMEEwRTE0Ij5pbjwvdGV4dD48L3N2Zz4%3D" alt="LinkedIn"></a>
   <a href="https://orcid.org/0009-0008-0525-6618"><img src="https://img.shields.io/badge/ORCID-0A0E14?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID"></a>
   <a href="https://huggingface.co/nimbus1011"><img src="https://img.shields.io/badge/Hugging_Face-0A0E14?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face"></a>
   <a href="https://x.com/iADUtsa"><img src="https://img.shields.io/badge/@iADUtsa-0A0E14?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
-  <a href="mailto:utsa.arnab@gmail.com"><img src="https://img.shields.io/badge/Email-0A0E14?style=for-the-badge&logo=gmail&logoColor=FB7185" alt="Email"></a>
-  <a href="https://www.iutsa.com/static/files/arnab-das-utsa-resume.pdf"><img src="https://img.shields.io/badge/Résumé-0A0E14?style=for-the-badge&logo=readthedocs&logoColor=A78BFA" alt="Résumé"></a>
+  <a href="mailto:utsa.arnab@gmail.com"><img src="https://img.shields.io/badge/Email-0A0E14?style=for-the-badge&logo=gmail&logoColor=FF7A1A" alt="Email"></a>
+  <a href="https://www.iutsa.com/static/files/arnab-das-utsa-resume.pdf"><img src="https://img.shields.io/badge/Résumé-0A0E14?style=for-the-badge&logo=readthedocs&logoColor=FF3D7F" alt="Résumé"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/●_open_to_work-full--time_AI_%2F_ML,_data_%26_solutions_roles_·_anywhere_in_the_US-2DD4BF?style=flat-square&labelColor=0A0E14" alt="Open to work: full-time AI / ML, data and solutions roles, anywhere in the US">
+  <img src="https://img.shields.io/badge/●_open_to_work-full--time_AI_%2F_ML,_data_%26_solutions_roles_·_anywhere_in_the_US-FF7A1A?style=flat-square&labelColor=0A0E14" alt="Open to work: full-time AI / ML, data and solutions roles, anywhere in the US">
 </p>
 
 <br>
 
-## ⚡ Right now
+## ⚡ Current season
 
 - 🚀 **Co-founder & CTO at [Trinect](https://trinect.org)**, a New Jersey software company. I lead engineering on [**LabSpace**](https://labspacetrinect.tech), a research workspace, and **PunchMan**, a kiosk time clock for shift teams.
 - 🧠 **NLP researcher at the HEART Lab, Stockton University.** Clinical NLP for dementia care, LLM agents for literature review, and structure-aware language models.
 - 🤖 **Shipped two production AI agents at Spencer's & Spirit Halloween.** A BRD agent cut documentation turnaround by **50%**, and a PTO agent cut scheduling coordination by **~70%**.
 - 🎓 **B.S. Computer Science, Stockton University** (May 2026).
 
-## 🛠️ Featured work
+## 🎬 Featured episodes
 
 <p align="center">
   <a href="https://github.com/iUtsa/casual-world-editor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/casual-world-editor-dark.svg"><img src="assets/cards/casual-world-editor-light.svg" alt="Casual World Editor: point a camera at the real world or describe an imagined one, ask what if, and get a real simulation checked against theory." width="49%"></picture></a>
@@ -72,7 +72,7 @@
 | 🧠 | [**ELMHA-AI**](https://github.com/iUtsa/ELMHA-AI) | Linguistic markers of Alzheimer's with SNOMED CT term mapping and a caregiver-facing site that explains the outputs |
 | 💬 | [**Early linguistic signals of anxiety**](https://github.com/iUtsa/Early-linguistic-pattern-social-socialAnxiety-post-NLP) | Preprint [arXiv:2601.11758](https://arxiv.org/abs/2601.11758v1), now being re-run under a stricter, audited protocol. Presented at the Stockton Research Symposium 2025 |
 
-## 💼 Experience
+## 🏃 Career mode
 
 | When | Role | |
 |---|---|---|
@@ -83,7 +83,7 @@
 | Jun – Jul 2025 | **Data Integration Developer Intern**, Spencer's & Spirit Halloween | MuleSoft and Apache Hop pipelines, REST API proofs of concept |
 | 2022 – 2025 | **CS & Math Tutor**, Stockton University | Java, C++, DSA, calculus, discrete math |
 
-## 🧰 Toolbox
+## 🎮 Skill tree
 
 <p align="center">
   <picture>
@@ -93,21 +93,21 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/LangGraph-0A0E14?style=flat-square&logo=langgraph&logoColor=2DD4BF" alt="LangGraph">
-  <img src="https://img.shields.io/badge/LangChain-0A0E14?style=flat-square&logo=langchain&logoColor=2DD4BF" alt="LangChain">
+  <img src="https://img.shields.io/badge/LangGraph-0A0E14?style=flat-square&logo=langgraph&logoColor=22D3EE" alt="LangGraph">
+  <img src="https://img.shields.io/badge/LangChain-0A0E14?style=flat-square&logo=langchain&logoColor=22D3EE" alt="LangChain">
   <img src="https://img.shields.io/badge/Hugging_Face-0A0E14?style=flat-square&logo=huggingface&logoColor=FFD21E" alt="Hugging Face">
   <img src="https://img.shields.io/badge/Transformers-0A0E14?style=flat-square&logo=huggingface&logoColor=FFD21E" alt="Transformers">
-  <img src="https://img.shields.io/badge/Gemini-0A0E14?style=flat-square&logo=googlegemini&logoColor=A78BFA" alt="Gemini">
+  <img src="https://img.shields.io/badge/Gemini-0A0E14?style=flat-square&logo=googlegemini&logoColor=FF3D7F" alt="Gemini">
   <img src="https://img.shields.io/badge/OpenAI_API-0A0E14?style=flat-square" alt="OpenAI API">
   <img src="https://img.shields.io/badge/Claude_Code-0A0E14?style=flat-square&logo=claude&logoColor=D97757" alt="Claude Code">
   <img src="https://img.shields.io/badge/Copilot_Studio-0A0E14?style=flat-square" alt="Microsoft Copilot Studio">
   <img src="https://img.shields.io/badge/MuleSoft-0A0E14?style=flat-square" alt="MuleSoft Anypoint Studio">
-  <img src="https://img.shields.io/badge/Apache_Hop-0A0E14?style=flat-square&logo=apache&logoColor=FB7185" alt="Apache Hop">
+  <img src="https://img.shields.io/badge/Apache_Hop-0A0E14?style=flat-square&logo=apache&logoColor=FF7A1A" alt="Apache Hop">
   <img src="https://img.shields.io/badge/Power_BI-0A0E14?style=flat-square" alt="Power BI">
-  <img src="https://img.shields.io/badge/Pandas-0A0E14?style=flat-square&logo=pandas&logoColor=A78BFA" alt="Pandas">
+  <img src="https://img.shields.io/badge/Pandas-0A0E14?style=flat-square&logo=pandas&logoColor=FF3D7F" alt="Pandas">
 </p>
 
-## 📈 On GitHub
+## 📊 Season stats
 
 <p align="center">
   <picture>
@@ -119,11 +119,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-dark.svg">
-    <img src="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-light.svg" alt="My contribution calendar for the last year" width="100%">
+    <img src="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-light.svg" alt="Training log: my contribution calendar for the last year" width="100%">
   </picture>
 </p>
 
-## 🏆 Awards & community
+## 🏆 Trophies & community
 
 - 🥇 **HackHarvard 2023**, Best API Integration ([Edith GPT](https://devpost.com/software/edith-brshpa))
 - 🎤 **Stockton Research Symposium 2025**, research presenter

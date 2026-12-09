@@ -1,54 +1,44 @@
-"""Generate the static artwork for the profile README.
+"""Generate the static artwork for the profile README (anime / sports style).
 
 Writes theme-aware SVGs into assets/:
-  header-{dark,light}.svg   animated banner (heartbeat line + neural graph)
-  footer-{dark,light}.svg   slim heartbeat divider
-  cards/<slug>-{dark,light}.svg   featured-project cards
+  header-{dark,light}.svg         animated title card (memoji, focus lines, power bars)
+  footer-{dark,light}.svg         racing-stripe "next episode" banner
+  cards/<slug>-{dark,light}.svg   manga-panel project cards
 
 Run from the repo root:  python3 scripts/make_art.py
-Edit PROJECTS below to change the cards, then re-run.
+Edit PROJECTS / POWER below, then re-run.
 """
 from __future__ import annotations
 
-
+import base64
+import math
 import pathlib
+import random
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+MEMOJI = ASSETS / "memoji.png"
 
+# Key names are roles, not hues: teal = cool accent, violet = hot accent,
+# coral = energy accent, amber = highlight.
 THEMES = {
     "dark": dict(
-        bg="#0A0E14", panel="#0F1520", ink="#E6EDF3", muted="#8B949E", line="#1E2733",
-        teal="#2DD4BF", violet="#A78BFA", coral="#FB7185", amber="#FBBF24", dot="#1A2230",
+        bg="#0B0F1F", panel="#11172E", ink="#F8FAFC", muted="#9AA4BF", line="#26305A",
+        teal="#22D3EE", violet="#FF3D7F", coral="#FF7A1A", amber="#FFD60A", dot="#1C2550",
     ),
     "light": dict(
-        bg="#FBFAF7", panel="#FFFFFF", ink="#0F172A", muted="#57606A", line="#E4E2DC",
-        teal="#0D9488", violet="#7C3AED", coral="#E11D48", amber="#B45309", dot="#E9E6DF",
+        bg="#FFF8EE", panel="#FFFFFF", ink="#121218", muted="#5B5B66", line="#E9DFCF",
+        teal="#0891B2", violet="#E11D74", coral="#EA580C", amber="#CA8A04", dot="#EADFCB",
     ),
 }
 
 SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+HEAVY = "'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
-BANGLA = "'Noto Sans Bengali', 'Bangla Sangam MN', 'Kohinoor Bangla', 'Nirmala UI', Vrinda, sans-serif"
+JP = "'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif"
 
-
-def ecg_path(x0: float, x1: float, y: float, period: float = 150, amp: float = 1.0) -> str:
-    """A heartbeat trace from x0 to x1 around baseline y."""
-    pts = [(x0, y)]
-    x = x0 + 20
-    while x + period <= x1:
-        b = x
-        pts += [
-            (b + 18, y), (b + 26, y - 6 * amp), (b + 34, y),      # P wave
-            (b + 44, y), (b + 48, y + 8 * amp),                    # Q
-            (b + 54, y - 38 * amp), (b + 60, y + 16 * amp),        # R, S
-            (b + 66, y), (b + 84, y), (b + 96, y - 10 * amp),      # T wave
-            (b + 108, y), (b + period, y),
-        ]
-        x += period
-    pts.append((x1, y))
-    return "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+SPLINE = 'calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"'
 
 
 def chip(x: float, y: float, text: str, color: str, t: dict, size: int = 15) -> tuple[str, float]:
@@ -62,184 +52,218 @@ def chip(x: float, y: float, text: str, color: str, t: dict, size: int = 15) -> 
     return svg, w
 
 
+def slant_tag(x: float, y: float, text: str, fill: str, ink: str, size: int = 12) -> tuple[str, float]:
+    """A parallelogram label, like an anime episode tag."""
+    w = len(text) * size * 0.78 + 30
+    h = size + 14
+    k = 8
+    pts = f"{x + k},{y} {x + w + k},{y} {x + w},{y + h} {x},{y + h}"
+    return (f'<polygon points="{pts}" fill="{fill}"/>'
+            f'<text x="{x + w / 2 + k / 2:.1f}" y="{y + h - 7}" text-anchor="middle" font-family="{HEAVY}" '
+            f'font-weight="900" font-size="{size}" letter-spacing="1.2" fill="{ink}">{escape(text)}</text>'), w
+
+
+def focus_lines(cx: float, cy: float, n: int, seed: int, r0=(150, 260), r1=1150, da=(0.004, 0.013)) -> str:
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        a = 2 * math.pi * i / n + rnd.uniform(-0.03, 0.03)
+        d = rnd.uniform(*da)
+        s = rnd.uniform(*r0)
+        p = [(cx + s * math.cos(a), cy + s * math.sin(a)),
+             (cx + r1 * math.cos(a - d), cy + r1 * math.sin(a - d)),
+             (cx + r1 * math.cos(a + d), cy + r1 * math.sin(a + d))]
+        out.append("M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in p) + "Z")
+    return " ".join(out)
+
+
+def burst(n: int, ro: float, ri: float, seed: int = 3) -> str:
+    rnd = random.Random(seed)
+    pts = []
+    for k in range(2 * n):
+        r = ro * rnd.uniform(.88, 1.08) if k % 2 == 0 else ri
+        a = math.pi * k / n
+        pts.append(f"{r * math.cos(a):.1f},{r * math.sin(a):.1f}")
+    return " ".join(pts)
+
+
 # ---------------------------------------------------------------- header
-MEMOJI = ROOT / "assets" / "memoji.png"
-ORBIT_TAGS = [("LLM agents", "teal"), ("NLP", "violet"), ("PyTorch", "coral"),
-              ("LangGraph", "teal"), ("clinical AI", "violet"), ("Python", "amber")]
+POWER = [("AI AGENTS", .94, "S"), ("NLP RESEARCH", .86, "A+"), ("SHIP SPEED", .97, "S")]
+ORBIT_TAGS = [("LLM AGENTS", "teal"), ("NLP", "violet"), ("PYTORCH", "coral"),
+              ("LANGGRAPH", "teal"), ("CLINICAL AI", "violet"), ("PYTHON", "amber")]
 
 
 def header(theme: str) -> str:
-    import base64
-    import random
-
     t = THEMES[theme]
     W, H = 1200, 440
     dark = theme == "dark"
-    rnd = random.Random(11)
     png = base64.b64encode(MEMOJI.read_bytes()).decode()
+    cx, cy = 925, 215
+    rnd = random.Random(5)
 
-    # portal geometry
-    cx, cy, r = 915, 250, 128
-    iw = 220
+    # memoji geometry
+    iw = 236
     ih = iw * 431 / 315
-    ix, iy = cx - iw / 2, cy + r - ih
+    ix, iy = cx - iw / 2, 402 - ih
 
-    # orbit (a tilted ring around the portal)
-    ox, oy, orx, ory = cx, 300, 212, 60
+    # streaks flying right-to-left
+    streaks = ""
+    for i in range(16):
+        y = rnd.uniform(30, 400)
+        ln = rnd.uniform(60, 190)
+        d = rnd.uniform(.7, 1.5)
+        col = t[rnd.choice(["ink", "teal", "amber", "ink"])]
+        streaks += (f'<line x1="0" y1="{y:.0f}" x2="{ln:.0f}" y2="{y:.0f}" stroke="{col}" stroke-width="{rnd.uniform(1.2, 3):.1f}" '
+                    f'stroke-linecap="round" opacity="{rnd.uniform(.35, .8):.2f}">'
+                    f'<animateTransform attributeName="transform" type="translate" values="1260 0;560 0" dur="{d:.2f}s" '
+                    f'begin="{-rnd.uniform(0, d):.2f}s" repeatCount="indefinite"/></line>')
+
+    # orbit tags (front/back halves)
+    ox, oy, orx, ory = cx, 300, 215, 58
     orbit = f"M{ox - orx},{oy} a{orx},{ory} 0 1,0 {2 * orx},0 a{orx},{ory} 0 1,0 {-2 * orx},0"
-    dur = 26
+    dur = 22
     tags = ""
     for i, (label, col) in enumerate(ORBIT_TAGS):
-        w = len(label) * 8.6 + 26
-        c = t[col]
-        tags += (
-            f'<g><rect x="{-w / 2:.1f}" y="-14" width="{w:.1f}" height="28" rx="14" fill="{t["panel"]}" '
-            f'stroke="{c}" stroke-opacity=".7"/><circle cx="{-w / 2 + 13:.1f}" cy="0" r="3" fill="{c}"/>'
-            f'<text x="{6:.1f}" y="5" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{c}">{label}</text>'
-            f'<animateMotion dur="{dur}s" begin="{-i * dur / len(ORBIT_TAGS):.2f}s" repeatCount="indefinite" path="{orbit}"/></g>'
+        w = len(label) * 9.4 + 26
+        tags += (f'<g><polygon points="{-w / 2 + 6},-13 {w / 2 + 6},-13 {w / 2 - 6},13 {-w / 2 - 6},13" fill="{t[col]}"/>'
+                 f'<text x="0" y="5" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="12.5" '
+                 f'letter-spacing="1" fill="{t["bg"]}">{label}</text>'
+                 f'<animateMotion dur="{dur}s" begin="{-i * dur / len(ORBIT_TAGS):.2f}s" repeatCount="indefinite" path="{orbit}"/></g>')
+
+    # power bars
+    bars = ""
+    for i, (label, val, rank) in enumerate(POWER):
+        y = 318 + i * 30
+        bw = 250
+        bars += (
+            f'<text x="64" y="{y + 12}" font-family="{HEAVY}" font-weight="900" font-size="12.5" letter-spacing="1.3" fill="{t["muted"]}">{label}</text>'
+            f'<g transform="translate(200 {y}) skewX(-20)">'
+            f'<rect width="{bw}" height="14" fill="{t["line"]}"/>'
+            f'<rect width="{bw * val:.0f}" height="14" fill="url(#bar)">'
+            f'<animate attributeName="width" values="0;{bw * val:.0f}" dur="1.1s" begin="{.5 + i * .18:.2f}s" fill="freeze" {SPLINE.replace(";.45 0 .55 1", "")}/></rect>'
+            f'<rect x="0" width="26" height="14" fill="#fff" opacity=".45" clip-path="url(#barclip{i})">'
+            f'<animate attributeName="x" values="-30;{bw * val:.0f}" dur="2.2s" begin="{1.8 + i * .3:.1f}s" repeatCount="indefinite"/></rect>'
+            f'<clipPath id="barclip{i}"><rect width="{bw * val:.0f}" height="14"/></clipPath>'
+            f'</g>'
+            f'<text x="{200 + bw + 18}" y="{y + 13}" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="17" fill="{t["amber"]}">{rank}</text>'
         )
 
-    # drifting particles
-    parts = ""
-    for _ in range(22):
-        px = rnd.uniform(660, 1180)
-        py = rnd.uniform(120, 420)
-        d = rnd.uniform(6, 12)
-        pr = rnd.uniform(1, 2.4)
-        col = t[rnd.choice(["teal", "violet", "coral"])]
-        parts += (
-            f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{pr:.1f}" fill="{col}">'
-            f'<animate attributeName="cy" values="{py:.0f};{py - 110:.0f}" dur="{d:.1f}s" begin="{-rnd.uniform(0, d):.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;.9;0" dur="{d:.1f}s" begin="{-rnd.uniform(0, d):.1f}s" repeatCount="indefinite"/></circle>'
-        )
-
-    # twinkling sparkles
-    def star(x, y, s, col, begin):
-        p = f"M0,{-s} Q0,0 {s},0 Q0,0 0,{s} Q0,0 {-s},0 Q0,0 0,{-s}Z"
-        return (f'<path d="{p}" fill="{col}" transform="translate({x},{y})" opacity="0">'
-                f'<animate attributeName="opacity" values="0;1;0" dur="3s" begin="{begin}s" repeatCount="indefinite"/></path>')
-
-    sparks = (star(1062, 118, 9, t["amber"], 0) + star(772, 150, 7, t["teal"], 1.1)
-              + star(1090, 230, 6, t["violet"], 2.0) + star(600, 70, 6, t["violet"], .6))
-
-    chips_svg, x = "", 64
-    for text, col in [("AI Engineer", t["teal"]), ("NLP Researcher", t["violet"]),
-                      ("Co-founder & CTO · Trinect", t["coral"])]:
-        s, w = chip(x, 300, text, col, t)
-        chips_svg += s
-        x += w + 12
-
-    ecg = ecg_path(24, W - 24, 404, period=150, amp=0.7)
-    ring_bg = t["bg"]
-    aur = [(t["violet"], 980, 120, 230, "60 40;-80 60;30 -30;60 40", 18),
-           (t["teal"], 760, 330, 200, "-40 -30;70 -10;-20 40;-40 -30", 22),
-           (t["coral"], 1120, 360, 150, "0 0;-60 -40;20 -60;0 0", 16)]
-    aurora = "".join(
-        f'<circle cx="{ax}" cy="{ay}" r="{ar}" fill="{c}" opacity="{.30 if dark else .20}">'
-        f'<animateTransform attributeName="transform" type="translate" values="{v}" dur="{d}s" repeatCount="indefinite"/></circle>'
-        for c, ax, ay, ar, v, d in aur
+    tag1, w1 = slant_tag(64, 44, "PLAYER 01 · CLASS OF '26", t["violet"], "#fff")
+    name_shadow = (
+        f'<g transform="translate(30 0) skewX(-9)">'
+        f'<g font-family="{HEAVY}" font-weight="900" font-size="78" letter-spacing="-1">'
+        f'<text x="70" y="156" fill="{t["teal"]}" opacity=".9">ARNAB</text><text x="70" y="236" fill="{t["teal"]}" opacity=".9">DAS UTSA</text>'
+        f'<text x="58" y="146" fill="{t["violet"]}">ARNAB</text><text x="58" y="226" fill="{t["violet"]}">DAS UTSA</text>'
+        f'<text x="64" y="150" fill="{t["ink"]}">ARNAB</text><text x="64" y="230" fill="{t["ink"]}">DAS UTSA</text>'
+        f'</g></g>'
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
+    diag = "660,0 1200,0 1200,440 596,440"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">Arnab Das Utsa</title>
-<desc id="desc">Memoji of Arnab waving. AI Engineer, NLP researcher and co-founder and CTO of Trinect. I build AI agents and research tools, and study the language of health.</desc>
+<desc id="desc">Anime-style title card: Arnab's memoji waving in front of manga focus lines and an impact burst. AI Engineer, NLP researcher, co-founder and CTO of Trinect.</desc>
 <defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{t['teal']}"/><stop offset="1" stop-color="{t['violet']}"/>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="{t['coral']}"/><stop offset=".6" stop-color="{t['violet']}"/><stop offset="1" stop-color="{t['amber']}"/>
   </linearGradient>
-  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="{t['teal']}"/><stop offset=".5" stop-color="{t['violet']}"/><stop offset="1" stop-color="{t['coral']}"/>
-  </linearGradient>
-  <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="560" y2="0">
-    <stop offset="0" stop-color="{t['ink']}"/><stop offset=".38" stop-color="{t['ink']}"/>
-    <stop offset=".47" stop-color="{t['teal']}"/><stop offset=".53" stop-color="{t['violet']}"/>
-    <stop offset=".62" stop-color="{t['ink']}"/><stop offset="1" stop-color="{t['ink']}"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="-600 0;700 0;700 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/>
-  </linearGradient>
-  <radialGradient id="portal" cx=".5" cy=".42" r=".6">
-    <stop offset="0" stop-color="{t['violet']}" stop-opacity="{.55 if dark else .35}"/>
-    <stop offset=".7" stop-color="{t['teal']}" stop-opacity="{.18 if dark else .14}"/>
-    <stop offset="1" stop-color="{t['panel']}" stop-opacity="1"/>
+  <radialGradient id="burstfill" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="{t['amber']}"/><stop offset=".55" stop-color="{t['coral']}"/><stop offset="1" stop-color="{t['violet']}"/>
   </radialGradient>
-  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/>
-    <stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-  </linearGradient>
-  <mask id="m"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1.2" fill="{t['dot']}"/>
+  <radialGradient id="htmask" cx="1" cy="0" r="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="htmask2" cx="0" cy="1" r=".7">
+    <stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="6" cy="6" r="2.6" fill="{t['violet'] if dark else t['ink']}"/>
   </pattern>
+  <pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+    <rect width="22" height="44" fill="{t['coral']}"/><rect x="22" width="22" height="44" fill="{t['bg']}"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-44 0" dur=".9s" repeatCount="indefinite" additive="sum"/>
+  </pattern>
+  <mask id="htm"><rect width="{W}" height="{H}" fill="url(#htmask)"/></mask>
+  <mask id="htm2"><rect width="{W}" height="{H}" fill="url(#htmask2)"/></mask>
   <clipPath id="card"><rect width="{W}" height="{H}" rx="22"/></clipPath>
-  <clipPath id="pop"><circle cx="{cx}" cy="{cy}" r="{r}"/><rect x="{cx - 160}" y="0" width="320" height="{cy}"/></clipPath>
-  <clipPath id="back"><rect x="0" y="0" width="{W}" height="{oy}"/></clipPath>
-  <clipPath id="front"><rect x="0" y="{oy}" width="{W}" height="{H - oy}"/></clipPath>
-  <filter id="aurora" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
-  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="{.45 if dark else .18}"/></filter>
+  <clipPath id="right"><polygon points="{diag}"/></clipPath>
+  <clipPath id="back"><rect width="{W}" height="{oy}"/></clipPath>
+  <clipPath id="front"><rect y="{oy}" width="{W}" height="{H - oy}"/></clipPath>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="{.5 if dark else .22}"/></filter>
   <g id="tags">{tags}</g>
 </defs>
-<style>
-  .cursor {{ animation: blink 1.1s steps(1) infinite; }}
-  @keyframes blink {{ 50% {{ opacity: 0; }} }}
-</style>
+
 <g clip-path="url(#card)">
   <rect width="{W}" height="{H}" fill="{t['bg']}"/>
-  <g filter="url(#aurora)">{aurora}</g>
-  <rect width="{W}" height="{H}" fill="url(#dots)"/>
-  {parts}
-</g>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="{t['line']}"/>
+  <rect width="{W}" height="{H}" fill="url(#ht)" mask="url(#htm2)" opacity=".35"/>
 
-<text x="64" y="74" font-family="{MONO}" font-size="16" fill="{t['muted']}">~/iutsa <tspan fill="{t['teal']}">$</tspan> whoami<tspan class="cursor" fill="{t['teal']}"> ▍</tspan></text>
-<text x="62" y="150" font-family="{SANS}" font-size="68" font-weight="800" letter-spacing="-1.5" fill="url(#name)">Arnab Das Utsa</text>
-<text x="64" y="192" font-family="{BANGLA}" font-size="22" fill="{t['muted']}">অর্ণব দাস উৎস</text>
-<text x="64" y="240" font-family="{SANS}" font-size="22" fill="{t['ink']}">I build <tspan fill="{t['teal']}" font-weight="700">AI agents</tspan> and research tools,</text>
-<text x="64" y="270" font-family="{SANS}" font-size="22" fill="{t['ink']}">and study the <tspan fill="{t['violet']}" font-weight="700">language of health</tspan>.</text>
-{chips_svg}
+  <!-- right panel: focus lines + burst -->
+  <g clip-path="url(#right)">
+    <rect width="{W}" height="{H}" fill="{t['panel']}"/>
+    <rect width="{W}" height="{H}" fill="url(#ht)" mask="url(#htm)" opacity=".45"/>
+    <g fill="{t['ink']}" opacity=".5">
+      <path d="{focus_lines(cx, cy, 120, 1)}"/>
+      <animate attributeName="opacity" values=".35;.6;.35" dur="1.6s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};2 {cx} {cy};0 {cx} {cy}" dur="5s" repeatCount="indefinite"/>
+    </g>
+    <g fill="{t['coral']}" opacity=".4">
+      <path d="{focus_lines(cx, cy, 60, 2, r0=(200, 330), da=(.003, .008))}"/>
+      <animate attributeName="opacity" values=".5;.15;.5" dur="1.6s" repeatCount="indefinite"/>
+    </g>
+    {streaks}
+  </g>
+  <polygon points="{diag}" fill="none" stroke="{t['ink']}" stroke-width="5"/>
+  <line x1="644" y1="0" x2="580" y2="440" stroke="{t['coral']}" stroke-width="5"/>
+  <line x1="628" y1="0" x2="564" y2="440" stroke="{t['amber']}" stroke-width="2"/>
 
-<!-- orbit, back half -->
-<ellipse cx="{ox}" cy="{oy}" rx="{orx}" ry="{ory}" fill="none" stroke="url(#g)" stroke-opacity=".35" stroke-dasharray="2 7" clip-path="url(#back)"/>
-<g clip-path="url(#back)" opacity=".55"><use href="#tags" xlink:href="#tags"/></g>
+  <!-- impact burst -->
+  <g transform="translate({cx} {cy + 20})">
+    <g><animateTransform attributeName="transform" type="scale" values="1;1.07;1" dur="1.6s" {SPLINE} repeatCount="indefinite"/>
+      <polygon points="{burst(18, 185, 128)}" fill="url(#burstfill)" stroke="{t['ink']}" stroke-width="4" stroke-linejoin="round">
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="60s" repeatCount="indefinite"/></polygon>
+      <polygon points="{burst(12, 150, 112, 8)}" fill="{t['amber']}" opacity=".85">
+        <animateTransform attributeName="transform" type="rotate" values="360;0" dur="40s" repeatCount="indefinite"/></polygon>
+    </g>
+  </g>
 
-<!-- portal -->
-<g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="5s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
-  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ring)" stroke-width="2" opacity=".0">
-    <animate attributeName="r" values="{r};{r + 70}" dur="3.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values=".7;0" dur="3.6s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ring)" stroke-width="2" opacity=".0">
-    <animate attributeName="r" values="{r};{r + 70}" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values=".7;0" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="{cx}" cy="{cy}" r="{r + 6}" fill="url(#ring)" opacity=".55" filter="url(#soft)"/>
-  <circle cx="{cx}" cy="{cy}" r="{r}" fill="{ring_bg}"/>
-  <circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#portal)"/>
-  <circle cx="{cx}" cy="{cy}" r="{r + 14}" fill="none" stroke="url(#ring)" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 26 6 26">
-    <animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="18s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="{cx}" cy="{cy}" r="{r + 26}" fill="none" stroke="{t['muted']}" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 11">
-    <animateTransform attributeName="transform" type="rotate" values="360 {cx} {cy};0 {cx} {cy}" dur="40s" repeatCount="indefinite"/>
-  </circle>
-  <circle r="5" fill="{t['coral']}"><animateMotion dur="7s" repeatCount="indefinite" path="M{cx - r - 14},{cy} a{r + 14},{r + 14} 0 1,1 {2 * (r + 14)},0 a{r + 14},{r + 14} 0 1,1 {-2 * (r + 14)},0"/></circle>
-  <g clip-path="url(#pop)" filter="url(#shadow)">
+  <!-- orbit back half -->
+  <ellipse cx="{ox}" cy="{oy}" rx="{orx}" ry="{ory}" fill="none" stroke="{t['ink']}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 8" clip-path="url(#back)"/>
+  <g clip-path="url(#back)" opacity=".75"><use href="#tags"/></g>
+
+  <!-- memoji -->
+  <g filter="url(#shadow)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur="1.6s" {SPLINE} repeatCount="indefinite"/>
     <image href="data:image/png;base64,{png}" x="{ix:.1f}" y="{iy:.1f}" width="{iw}" height="{ih:.1f}">
-      <animateTransform attributeName="transform" type="rotate" values="-2.5 {cx} {cy + r};2.5 {cx} {cy + r};-2.5 {cx} {cy + r}" dur="4s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" values="-3 {cx} 402;3 {cx} 402;-3 {cx} 402" dur="3.2s" {SPLINE} repeatCount="indefinite"/>
     </image>
   </g>
-</g>
-{sparks}
 
-<!-- orbit, front half -->
-<ellipse cx="{ox}" cy="{oy}" rx="{orx}" ry="{ory}" fill="none" stroke="url(#g)" stroke-opacity=".7" stroke-width="1.5" clip-path="url(#front)"/>
-<g clip-path="url(#front)"><use href="#tags" xlink:href="#tags"/></g>
+  <!-- orbit front half -->
+  <ellipse cx="{ox}" cy="{oy}" rx="{orx}" ry="{ory}" fill="none" stroke="{t['ink']}" stroke-width="2.5" clip-path="url(#front)"/>
+  <g clip-path="url(#front)"><use href="#tags"/></g>
 
-<g mask="url(#m)">
-  <path d="{ecg}" fill="none" stroke="{t['line']}" stroke-width="2"/>
-  <path d="{ecg}" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0;0" keyTimes="0;.55;1" calcMode="spline" keySplines=".6 0 .3 1;0 0 1 1" dur="7s" repeatCount="indefinite"/></path>
-  <circle r="9" fill="{t['coral']}" opacity=".55" filter="url(#soft)"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="spline" keySplines=".6 0 .3 1;0 0 1 1" path="{ecg}"/></circle>
-  <circle r="3.6" fill="{t['coral']}"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="spline" keySplines=".6 0 .3 1;0 0 1 1" path="{ecg}"/></circle>
+  <!-- sfx -->
+  <g font-family="{HEAVY}" font-weight="900" font-style="italic">
+    <text x="1080" y="96" font-size="44" fill="{t['amber']}" stroke="{t['ink']}" stroke-width="2" transform="rotate(12 1080 96)">GO!
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.7;1" dur="3s" repeatCount="indefinite"/></text>
+    <text x="728" y="92" font-size="30" fill="{t['teal']}" stroke="{t['ink']}" stroke-width="1.5" transform="rotate(-14 728 92)">!!
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.7;1" dur="3s" begin="1.5s" repeatCount="indefinite"/></text>
+  </g>
+
+  <!-- left panel: title card -->
+  {tag1}
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-90 0;8 0;0 0" keyTimes="0;.75;1" dur=".6s" fill="freeze"/>
+    {name_shadow}
+  </g>
+  <text x="66" y="276" font-family="{JP}" font-size="21" font-weight="700" letter-spacing="3" fill="{t['coral']}">アルナブ・ダス・ウトサ</text>
+  <text x="66" y="300" font-family="{SANS}" font-size="15.5" fill="{t['muted']}">AI Engineer · NLP Researcher · Co-founder &amp; CTO @ Trinect</text>
+  {bars}
+
+  <!-- racing stripes -->
+  <rect y="{H - 22}" width="{W}" height="22" fill="url(#stripes)" opacity=".9"/>
+  <rect y="{H - 24}" width="{W}" height="3" fill="{t['ink']}"/>
 </g>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="21" fill="none" stroke="{t['ink']}" stroke-width="3"/>
 </svg>
 """
 
@@ -247,22 +271,29 @@ def header(theme: str) -> str:
 # ---------------------------------------------------------------- footer
 def footer(theme: str) -> str:
     t = THEMES[theme]
-    W, H = 1200, 90
-    ecg = ecg_path(0, W, 52, period=200, amp=0.7)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Heartbeat divider">
+    W, H = 1200, 120
+    flag = ""
+    for r in range(4):
+        for c in range(6):
+            if (r + c) % 2 == 0:
+                flag += f'<rect x="{1056 + c * 18}" y="{30 + r * 15}" width="18" height="15" fill="{t["ink"]}"/>'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Next episode banner">
 <defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{t['teal']}" stop-opacity="0"/><stop offset=".2" stop-color="{t['teal']}"/>
-    <stop offset=".8" stop-color="{t['violet']}"/><stop offset="1" stop-color="{t['violet']}" stop-opacity="0"/>
-  </linearGradient>
+  <pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+    <rect width="22" height="44" fill="{t['coral']}"/><rect x="22" width="22" height="44" fill="{t['violet']}"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-44 0" dur=".8s" repeatCount="indefinite" additive="sum"/>
+  </pattern>
+  <clipPath id="c"><polygon points="20,30 1040,30 1020,90 0,90"/></clipPath>
 </defs>
-<style>
-  .trace {{ stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 6s cubic-bezier(.6,0,.3,1) infinite; }}
-  @keyframes draw {{ 0% {{ stroke-dashoffset: 1000; }} 60%,100% {{ stroke-dashoffset: 0; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .trace {{ animation: none; stroke-dashoffset: 0; }} }}
-</style>
-<path d="{ecg}" fill="none" stroke="{t['line']}" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="{ecg}" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0;0" keyTimes="0;.6;1" calcMode="spline" keySplines=".6 0 .3 1;0 0 1 1" dur="6s" repeatCount="indefinite"/></path>
+<rect x="0" y="30" width="1040" height="60" fill="url(#stripes)" clip-path="url(#c)"/>
+<polygon points="20,30 1040,30 1020,90 0,90" fill="none" stroke="{t['ink']}" stroke-width="3"/>
+<g transform="skewX(-12)">
+  <rect x="96" y="40" width="430" height="40" fill="{t['bg']}" stroke="{t['ink']}" stroke-width="3"/>
+  <text x="311" y="69" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="22" letter-spacing="2" fill="{t['ink']}">NEXT EPISODE ▸ YOUR TEAM?</text>
+</g>
+<rect x="1056" y="30" width="108" height="60" fill="{t['bg']}" stroke="{t['ink']}" stroke-width="3"/>
+{flag}
+<line x1="1172" y1="24" x2="1172" y2="104" stroke="{t['ink']}" stroke-width="4" stroke-linecap="round"/>
 </svg>
 """
 
@@ -270,7 +301,7 @@ def footer(theme: str) -> str:
 # ---------------------------------------------------------------- cards
 PROJECTS = [
     dict(
-        slug="casual-world-editor", kicker="PRODUCT · SIMULATION · ON-DEVICE", accent="teal",
+        slug="casual-world-editor", kicker="PRODUCT · SIMULATION", accent="teal",
         title="Casual World Editor",
         lines=["Point a camera at the real world or describe an",
                "imagined one, ask “what if?”, and get a real",
@@ -279,7 +310,7 @@ PROJECTS = [
         chips=["Python", "FastAPI", "React", "Three.js", "MuJoCo"],
     ),
     dict(
-        slug="adrd-multiagent-review", kicker="RESEARCH · LLM AGENTS · HEART LAB", accent="violet",
+        slug="adrd-multiagent-review", kicker="RESEARCH · LLM AGENTS", accent="violet",
         title="ADRD Multi-Agent Review",
         lines=["Three reviewer agents on different models, an",
                "adjudicator and a verifier screen dementia",
@@ -315,56 +346,65 @@ PROJECTS = [
         chips=["PyTorch", "Transformers", "Pretraining"],
     ),
     dict(
-        slug="edithgpt", kicker="HACKATHON · HACKHARVARD 2023", accent="teal",
+        slug="edithgpt", kicker="HACKHARVARD 2023", accent="teal",
         title="Edith GPT",
         lines=["An AI calendar that plans your days around",
                "your health and stress levels. Built in a",
                "weekend with a team of four."],
-        metric="Winner", metric_label="Best API Integration",
+        metric="WINNER", metric_label="Best API Integration",
         chips=["TypeScript", "JavaScript", "Python"],
     ),
 ]
 
 
-def card(p: dict, theme: str, delay: float = 0) -> str:
+def card(p: dict, theme: str, delay: float = 0, number: int = 1) -> str:
     t = THEMES[theme]
     W, H = 600, 320
     a = t[p["accent"]]
+    cw, ch = W - 12, H - 12
     body = "".join(
-        f'<text x="36" y="{128 + i * 25}" font-family="{SANS}" font-size="17" fill="{t["muted"]}">{escape(l)}</text>'
+        f'<text x="34" y="{140 + i * 25}" font-family="{SANS}" font-size="17" fill="{t["muted"]}">{escape(l)}</text>'
         for i, l in enumerate(p["lines"])
     )
-    chips_svg, x = "", 36
+    chips_svg, x = "", 34
     for c in p["chips"]:
-        s, w = chip(x, 266, c, t["muted"], t, size=12)
+        s, w = chip(x, 262, c, t["muted"], t, size=12)
         chips_svg += s
         x += w + 8
+    tag, tw = slant_tag(30, 30, p["kicker"], a, t["bg"] if theme == "dark" else "#fff", size=11)
+    rnd = random.Random(number)
+    lines = ""
+    for i in range(5):
+        y = rnd.uniform(30, 290)
+        ln = rnd.uniform(80, 200)
+        lines += f'<line x1="0" y1="{y:.0f}" x2="{ln:.0f}" y2="{y:.0f}" stroke="{a}" stroke-width="{rnd.uniform(1.5, 3):.1f}" stroke-linecap="round" opacity=".5"/>'
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p['title'])}">
 <defs>
-  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{a}" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="clip"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".5" stop-color="{a}" stop-opacity="{.10 if theme == 'dark' else .08}"/>
-    <stop offset="1" stop-color="{a}" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="1" cy="0" r=".9">
-    <stop offset="0" stop-color="{a}" stop-opacity=".13"/><stop offset="1" stop-color="{a}" stop-opacity="0"/>
+  <radialGradient id="htmask" cx="1" cy="0" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </radialGradient>
+  <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.1" fill="{a}"/>
+  </pattern>
+  <mask id="htm"><rect width="{W}" height="{H}" fill="url(#htmask)"/></mask>
+  <clipPath id="clip"><rect x="2" y="2" width="{cw}" height="{ch}" rx="10"/></clipPath>
 </defs>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1.5"/>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="url(#glow)"/>
-<g clip-path="url(#clip)"><rect x="-300" y="-100" width="160" height="{H + 200}" fill="url(#sheen)" transform="rotate(20 {W / 2} {H / 2})">
-  <animate attributeName="x" values="-300;{W + 200};{W + 200}" keyTimes="0;.35;1" dur="7s" begin="{delay}s" repeatCount="indefinite"/></rect></g>
-<rect x="36" y="1" width="220" height="3" fill="url(#bar)">
-  <animate attributeName="width" values="60;260;60" dur="6s" begin="{delay}s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></rect>
-<circle cx="{W - 40}" cy="46" r="4" fill="{a}"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" begin="{delay}s" repeatCount="indefinite"/></circle>
-<text x="36" y="50" font-family="{MONO}" font-size="12.5" letter-spacing="1.2" fill="{a}">{escape(p['kicker'])}</text>
-<text x="{W - 54}" y="52" text-anchor="end" font-family="{SANS}" font-size="22" fill="{t['muted']}">↗</text>
-<text x="35" y="92" font-family="{SANS}" font-size="30" font-weight="750" letter-spacing="-.4" fill="{t['ink']}">{escape(p['title'])}</text>
+<rect x="10" y="10" width="{cw}" height="{ch}" rx="10" fill="{a}"/>
+<rect x="2" y="2" width="{cw}" height="{ch}" rx="10" fill="{t['panel']}"/>
+<g clip-path="url(#clip)">
+  <rect width="{W}" height="{H}" fill="url(#ht)" mask="url(#htm)" opacity=".5"/>
+  <g>{lines}
+    <animateTransform attributeName="transform" type="translate" values="{W + 40} 0;-260 0;-260 0" keyTimes="0;.18;1" dur="6s" begin="{delay}s" repeatCount="indefinite"/>
+  </g>
+  <text x="{cw - 22}" y="{ch - 16}" text-anchor="end" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="96" fill="none" stroke="{a}" stroke-width="2" opacity=".28">{number:02d}</text>
+</g>
+<rect x="2" y="2" width="{cw}" height="{ch}" rx="10" fill="none" stroke="{t['ink']}" stroke-width="3"/>
+{tag}
+<g font-family="{HEAVY}" font-weight="900" fill="{t['ink']}"><text x="{cw - 24}" y="52" text-anchor="end" font-size="20">▶
+  <animate attributeName="fill" values="{t['ink']};{a};{t['ink']}" dur="1.8s" begin="{delay}s" repeatCount="indefinite"/></text></g>
+<text x="36" y="103" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="28" letter-spacing="-.5" fill="{t['ink']}" transform="skewX(-6) translate(10 0)">{escape(p['title'])}</text>
 {body}
-<text x="36" y="236" font-family="{SANS}"><tspan font-size="26" font-weight="800" fill="{a}">{escape(p['metric'])}</tspan><tspan dx="12" font-size="14" fill="{t['muted']}">{escape(p['metric_label'])}</tspan></text>
+<text x="34" y="242" font-family="{HEAVY}" font-weight="900"><tspan font-size="28" font-style="italic" fill="{a}">{escape(p['metric'])}</tspan><tspan dx="18" font-family="{SANS}" font-weight="400" font-size="14" fill="{t['muted']}">{escape(p['metric_label'])}</tspan></text>
 {chips_svg}
 </svg>
 """
@@ -376,8 +416,9 @@ def main() -> None:
         (ASSETS / f"header-{theme}.svg").write_text(header(theme), encoding="utf-8")
         (ASSETS / f"footer-{theme}.svg").write_text(footer(theme), encoding="utf-8")
         for i, p in enumerate(PROJECTS):
-            (ASSETS / "cards" / f"{p['slug']}-{theme}.svg").write_text(card(p, theme, delay=i * 1.1), encoding="utf-8")
-    print("wrote", sorted(str(p.relative_to(ROOT)) for p in ASSETS.rglob("*.svg")))
+            (ASSETS / "cards" / f"{p['slug']}-{theme}.svg").write_text(
+                card(p, theme, delay=i * 1.0, number=i + 1), encoding="utf-8")
+    print("ok")
 
 
 if __name__ == "__main__":

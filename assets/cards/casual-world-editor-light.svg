@@ -1,28 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Casual World Editor">
 <defs>
-  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0D9488" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="clip"><rect x="1" y="1" width="598" height="318" rx="18"/></clipPath>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#0D9488" stop-opacity="0"/><stop offset=".5" stop-color="#0D9488" stop-opacity="0.08"/>
-    <stop offset="1" stop-color="#0D9488" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="1" cy="0" r=".9">
-    <stop offset="0" stop-color="#0D9488" stop-opacity=".13"/><stop offset="1" stop-color="#0D9488" stop-opacity="0"/>
+  <radialGradient id="htmask" cx="1" cy="0" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </radialGradient>
+  <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.1" fill="#0891B2"/>
+  </pattern>
+  <mask id="htm"><rect width="600" height="320" fill="url(#htmask)"/></mask>
+  <clipPath id="clip"><rect x="2" y="2" width="588" height="308" rx="10"/></clipPath>
 </defs>
-<rect x="1" y="1" width="598" height="318" rx="18" fill="#FFFFFF" stroke="#E4E2DC" stroke-width="1.5"/>
-<rect x="1" y="1" width="598" height="318" rx="18" fill="url(#glow)"/>
-<g clip-path="url(#clip)"><rect x="-300" y="-100" width="160" height="520" fill="url(#sheen)" transform="rotate(20 300.0 160.0)">
-  <animate attributeName="x" values="-300;800;800" keyTimes="0;.35;1" dur="7s" begin="0.0s" repeatCount="indefinite"/></rect></g>
-<rect x="36" y="1" width="220" height="3" fill="url(#bar)">
-  <animate attributeName="width" values="60;260;60" dur="6s" begin="0.0s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></rect>
-<circle cx="560" cy="46" r="4" fill="#0D9488"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></circle>
-<text x="36" y="50" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#0D9488">PRODUCT · SIMULATION · ON-DEVICE</text>
-<text x="546" y="52" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#57606A">↗</text>
-<text x="35" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="750" letter-spacing="-.4" fill="#0F172A">Casual World Editor</text>
-<text x="36" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">Point a camera at the real world or describe an</text><text x="36" y="153" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">imagined one, ask “what if?”, and get a real</text><text x="36" y="178" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">simulation, checked against theory.</text>
-<text x="36" y="236" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-size="26" font-weight="800" fill="#0D9488">151</tspan><tspan dx="12" font-size="14" fill="#57606A">tests passing · runs 100% on-device</tspan></text>
-<rect x="36.0" y="266" width="69.9" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="71.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">Python</text><rect x="113.9" y="266" width="77.2" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="152.5" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">FastAPI</text><rect x="199.2" y="266" width="62.6" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="230.5" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">React</text><rect x="269.8" y="266" width="84.6" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="312.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">Three.js</text><rect x="362.3" y="266" width="69.9" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="397.3" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">MuJoCo</text>
+<rect x="10" y="10" width="588" height="308" rx="10" fill="#0891B2"/>
+<rect x="2" y="2" width="588" height="308" rx="10" fill="#FFFFFF"/>
+<g clip-path="url(#clip)">
+  <rect width="600" height="320" fill="url(#ht)" mask="url(#htm)" opacity=".5"/>
+  <g><line x1="0" y1="65" x2="182" y2="65" stroke="#0891B2" stroke-width="2.6" stroke-linecap="round" opacity=".5"/><line x1="0" y1="96" x2="139" y2="96" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round" opacity=".5"/><line x1="0" y1="199" x2="175" y2="199" stroke="#0891B2" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><line x1="0" y1="37" x2="180" y2="37" stroke="#0891B2" stroke-width="2.1" stroke-linecap="round" opacity=".5"/><line x1="0" y1="228" x2="80" y2="228" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+    <animateTransform attributeName="transform" type="translate" values="640 0;-260 0;-260 0" keyTimes="0;.18;1" dur="6s" begin="0.0s" repeatCount="indefinite"/>
+  </g>
+  <text x="566" y="292" text-anchor="end" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="96" fill="none" stroke="#0891B2" stroke-width="2" opacity=".28">01</text>
+</g>
+<rect x="2" y="2" width="588" height="308" rx="10" fill="none" stroke="#121218" stroke-width="3"/>
+<polygon points="38,30 239.6,30 231.6,55 30,55" fill="#0891B2"/><text x="134.8" y="48" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#fff">PRODUCT · SIMULATION</text>
+<g font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" fill="#121218"><text x="564" y="52" text-anchor="end" font-size="20">▶
+  <animate attributeName="fill" values="#121218;#0891B2;#121218" dur="1.8s" begin="0.0s" repeatCount="indefinite"/></text></g>
+<text x="36" y="103" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="28" letter-spacing="-.5" fill="#121218" transform="skewX(-6) translate(10 0)">Casual World Editor</text>
+<text x="34" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#5B5B66">Point a camera at the real world or describe an</text><text x="34" y="165" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#5B5B66">imagined one, ask “what if?”, and get a real</text><text x="34" y="190" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#5B5B66">simulation, checked against theory.</text>
+<text x="34" y="242" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900"><tspan font-size="28" font-style="italic" fill="#0891B2">151</tspan><tspan dx="18" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#5B5B66">tests passing · runs 100% on-device</tspan></text>
+<rect x="34.0" y="262" width="69.9" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="69.0" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">Python</text><rect x="111.9" y="262" width="77.2" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="150.5" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">FastAPI</text><rect x="197.2" y="262" width="62.6" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="228.5" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">React</text><rect x="267.8" y="262" width="84.6" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="310.0" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">Three.js</text><rect x="360.3" y="262" width="69.9" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="395.3" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">MuJoCo</text>
 </svg>

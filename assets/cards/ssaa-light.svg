@@ -1,28 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="SSAA Sparse Attention">
 <defs>
-  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#E11D48"/><stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="clip"><rect x="1" y="1" width="598" height="318" rx="18"/></clipPath>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#E11D48" stop-opacity="0"/><stop offset=".5" stop-color="#E11D48" stop-opacity="0.08"/>
-    <stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="1" cy="0" r=".9">
-    <stop offset="0" stop-color="#E11D48" stop-opacity=".13"/><stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
+  <radialGradient id="htmask" cx="1" cy="0" r=".75">
+    <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </radialGradient>
+  <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.1" fill="#EA580C"/>
+  </pattern>
+  <mask id="htm"><rect width="600" height="320" fill="url(#htmask)"/></mask>
+  <clipPath id="clip"><rect x="2" y="2" width="588" height="308" rx="10"/></clipPath>
 </defs>
-<rect x="1" y="1" width="598" height="318" rx="18" fill="#FFFFFF" stroke="#E4E2DC" stroke-width="1.5"/>
-<rect x="1" y="1" width="598" height="318" rx="18" fill="url(#glow)"/>
-<g clip-path="url(#clip)"><rect x="-300" y="-100" width="160" height="520" fill="url(#sheen)" transform="rotate(20 300.0 160.0)">
-  <animate attributeName="x" values="-300;800;800" keyTimes="0;.35;1" dur="7s" begin="2.2s" repeatCount="indefinite"/></rect></g>
-<rect x="36" y="1" width="220" height="3" fill="url(#bar)">
-  <animate attributeName="width" values="60;260;60" dur="6s" begin="2.2s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></rect>
-<circle cx="560" cy="46" r="4" fill="#E11D48"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" begin="2.2s" repeatCount="indefinite"/></circle>
-<text x="36" y="50" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#E11D48">RESEARCH · LANGUAGE MODELS</text>
-<text x="546" y="52" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#57606A">↗</text>
-<text x="35" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="750" letter-spacing="-.4" fill="#0F172A">SSAA Sparse Attention</text>
-<text x="36" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">Attention conditioned on document structure.</text><text x="36" y="153" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">Trained on arXiv CS, it transfers better to</text><text x="36" y="178" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">PubMed than content-only attention.</text>
-<text x="36" y="236" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-size="26" font-weight="800" fill="#E11D48">−12.3%</tspan><tspan dx="12" font-size="14" fill="#57606A">PubMed perplexity vs. content-only</tspan></text>
-<rect x="36.0" y="266" width="77.2" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="74.6" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">PyTorch</text><rect x="121.2" y="266" width="113.8" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="178.2" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">Transformers</text><rect x="243.1" y="266" width="106.5" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="296.3" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">206M params</text>
+<rect x="10" y="10" width="588" height="308" rx="10" fill="#EA580C"/>
+<rect x="2" y="2" width="588" height="308" rx="10" fill="#FFFFFF"/>
+<g clip-path="url(#clip)">
+  <rect width="600" height="320" fill="url(#ht)" mask="url(#htm)" opacity=".5"/>
+  <g><line x1="0" y1="92" x2="145" y2="92" stroke="#EA580C" stroke-width="2.1" stroke-linecap="round" opacity=".5"/><line x1="0" y1="187" x2="155" y2="187" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><line x1="0" y1="33" x2="180" y2="33" stroke="#EA580C" stroke-width="1.9" stroke-linecap="round" opacity=".5"/><line x1="0" y1="91" x2="199" y2="91" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" opacity=".5"/><line x1="0" y1="247" x2="137" y2="247" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+    <animateTransform attributeName="transform" type="translate" values="640 0;-260 0;-260 0" keyTimes="0;.18;1" dur="6s" begin="2.0s" repeatCount="indefinite"/>
+  </g>
+  <text x="566" y="292" text-anchor="end" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="96" fill="none" stroke="#EA580C" stroke-width="2" opacity=".28">03</text>
+</g>
+<rect x="2" y="2" width="588" height="308" rx="10" fill="none" stroke="#121218" stroke-width="3"/>
+<polygon points="38,30 291.08000000000004,30 283.08000000000004,55 30,55" fill="#EA580C"/><text x="160.5" y="48" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#fff">RESEARCH · LANGUAGE MODELS</text>
+<g font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" fill="#121218"><text x="564" y="52" text-anchor="end" font-size="20">▶
+  <animate attributeName="fill" values="#121218;#EA580C;#121218" dur="1.8s" begin="2.0s" repeatCount="indefinite"/></text></g>
+<text x="36" y="103" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="28" letter-spacing="-.5" fill="#121218" transform="skewX(-6) translate(10 0)">SSAA Sparse Attention</text>
+<text x="34" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#5B5B66">Attention conditioned on document structure.</text><text x="34" y="165" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#5B5B66">Trained on arXiv CS, it transfers better to</text><text x="34" y="190" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#5B5B66">PubMed than content-only attention.</text>
+<text x="34" y="242" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, Arial, sans-serif" font-weight="900"><tspan font-size="28" font-style="italic" fill="#EA580C">−12.3%</tspan><tspan dx="18" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#5B5B66">PubMed perplexity vs. content-only</tspan></text>
+<rect x="34.0" y="262" width="77.2" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="72.6" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">PyTorch</text><rect x="119.2" y="262" width="113.8" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="176.2" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">Transformers</text><rect x="241.1" y="262" width="106.5" height="28" rx="14.0" fill="#5B5B66" fill-opacity="0.10" stroke="#5B5B66" stroke-opacity="0.55"/><text x="294.3" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5B66">206M params</text>
 </svg>
