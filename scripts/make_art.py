@@ -87,6 +87,54 @@ def burst(n: int, ro: float, ri: float, seed: int = 3) -> str:
     return " ".join(pts)
 
 
+# ---------------------------------------------------------------- car
+def car(t: dict, uid: str, body: str | None = None, stripe: str | None = None, wheel_dur: float = .35,
+        beam: bool = False, exhaust: bool = True, bounce: bool = True) -> str:
+    """An original side-view sports car, facing +x, wheels resting on y=0."""
+    body = body or t["coral"]
+    stripe = stripe or t["amber"]
+    ink = t["ink"] if t is THEMES["light"] else "#0B0F1F"
+    rim = "#C9D2E3"
+
+    def wheel(x: float) -> str:
+        spokes = " ".join(f"M0,0 L{15 * math.cos(k * math.pi / 3):.1f},{15 * math.sin(k * math.pi / 3):.1f}" for k in range(6))
+        return (f'<g transform="translate({x} -19)"><circle r="19" fill="{ink}"/><circle r="12" fill="{rim}"/>'
+                f'<g><path d="{spokes}" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="{wheel_dur}s" repeatCount="indefinite"/></g>'
+                f'<circle r="4" fill="{ink}"/></g>')
+
+    beam_svg = ""
+    if beam:
+        beam_svg = (f'<linearGradient id="beam{uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["amber"]}" stop-opacity=".55"/>'
+                    f'<stop offset="1" stop-color="{t["amber"]}" stop-opacity="0"/></linearGradient>'
+                    f'<polygon points="106,-44 330,-92 330,6" fill="url(#beam{uid})"><animate attributeName="opacity" values=".85;1;.85" dur=".5s" repeatCount="indefinite"/></polygon>')
+    puffs = ""
+    if exhaust:
+        for k in range(3):
+            puffs += (f'<circle cx="-112" cy="-26" r="4" fill="{t["muted"]}" opacity="0">'
+                      f'<animate attributeName="cx" values="-112;-185" dur="1.2s" begin="{k * .4:.1f}s" repeatCount="indefinite"/>'
+                      f'<animate attributeName="r" values="4;13" dur="1.2s" begin="{k * .4:.1f}s" repeatCount="indefinite"/>'
+                      f'<animate attributeName="opacity" values=".55;0" dur="1.2s" begin="{k * .4:.1f}s" repeatCount="indefinite"/></circle>')
+    bounce_anim = (f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur=".32s" '
+                   f'repeatCount="indefinite"/>' if bounce else "")
+    return f"""<g>{beam_svg}{puffs}
+<ellipse cx="0" cy="2" rx="112" ry="7" fill="#000" opacity=".28"/>
+<g>{bounce_anim}
+  <polygon points="-112,-60 -84,-60 -90,-52 -106,-52" fill="{ink}"/>
+  <line x1="-96" y1="-52" x2="-92" y2="-46" stroke="{ink}" stroke-width="4"/>
+  <path d="M-104,-24 L-104,-44 L-92,-50 L-56,-54 C-40,-80 -10,-84 10,-84 L28,-84 C50,-82 64,-70 76,-58 L100,-52 C108,-50 110,-44 110,-36 L110,-26 C110,-20 106,-18 100,-18 L-98,-18 C-102,-18 -104,-20 -104,-24 Z" fill="{body}" stroke="{ink}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M-46,-56 C-34,-74 -10,-78 8,-78 L24,-78 C40,-76 54,-68 64,-58 Z" fill="#9FE7F5" stroke="{ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-30,-60 C-22,-70 -8,-73 2,-73" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <line x1="12" y1="-78" x2="10" y2="-56" stroke="{ink}" stroke-width="3"/>
+  <rect x="-100" y="-42" width="206" height="6" fill="{stripe}"/>
+  <circle cx="-30" cy="-34" r="11" fill="#fff" stroke="{ink}" stroke-width="2.5"/>
+  <text x="-30" y="-29.5" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="11.5" fill="{ink}">26</text>
+  <ellipse cx="105" cy="-43" rx="5" ry="4" fill="{t['amber']}" stroke="{ink}" stroke-width="2"/>
+  <rect x="-105" y="-46" width="6" height="8" fill="#FF2E4D" stroke="{ink}" stroke-width="1.5"/>
+  {wheel(-64)}{wheel(66)}
+</g></g>"""
+
+
 # ---------------------------------------------------------------- header
 POWER = [("AI AGENTS", .94, "S"), ("NLP RESEARCH", .86, "A+"), ("SHIP SPEED", .97, "S")]
 ORBIT_TAGS = [("LLM AGENTS", "teal"), ("NLP", "violet"), ("PYTORCH", "coral"),
@@ -262,6 +310,8 @@ def header(theme: str) -> str:
   <!-- racing stripes -->
   <rect y="{H - 22}" width="{W}" height="22" fill="url(#stripes)" opacity=".9"/>
   <rect y="{H - 24}" width="{W}" height="3" fill="{t['ink']}"/>
+  <g><g transform="scale(.2)">{car(t, 'h', exhaust=False, bounce=False, wheel_dur=.2)}</g>
+    <animateTransform attributeName="transform" type="translate" values="-60 {H - 3};1280 {H - 3};1280 {H - 3}" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></g>
 </g>
 <rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="21" fill="none" stroke="{t['ink']}" stroke-width="3"/>
 </svg>
@@ -271,7 +321,7 @@ def header(theme: str) -> str:
 # ---------------------------------------------------------------- footer
 def footer(theme: str) -> str:
     t = THEMES[theme]
-    W, H = 1200, 120
+    W, H = 1200, 170
     flag = ""
     for r in range(4):
         for c in range(6):
@@ -293,7 +343,12 @@ def footer(theme: str) -> str:
 </g>
 <rect x="1056" y="30" width="108" height="60" fill="{t['bg']}" stroke="{t['ink']}" stroke-width="3"/>
 {flag}
-<line x1="1172" y1="24" x2="1172" y2="104" stroke="{t['ink']}" stroke-width="4" stroke-linecap="round"/>
+<line x1="1172" y1="24" x2="1172" y2="160" stroke="{t['ink']}" stroke-width="4" stroke-linecap="round"/>
+<line x1="0" y1="158" x2="1160" y2="158" stroke="{t['ink']}" stroke-width="3" stroke-dasharray="26 14"/>
+<g><g transform="scale(.5)">{car(t, 'f', wheel_dur=.25)}</g>
+  <animateTransform attributeName="transform" type="translate" values="-80 156;1110 156;1110 156;1300 156" keyTimes="0;.55;.8;1" dur="6s" repeatCount="indefinite"/></g>
+<text x="1110" y="118" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="20" fill="{t['amber']}" stroke="{t['ink']}" stroke-width="1" opacity="0" transform="rotate(-8 1110 118)">FINISH!
+  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.56;.8;.85" dur="6s" repeatCount="indefinite"/></text>
 </svg>
 """
 

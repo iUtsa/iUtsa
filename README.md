@@ -26,7 +26,10 @@
   <img src="https://img.shields.io/badge/●_open_to_work-full--time_AI_%2F_ML,_data_%26_solutions_roles_·_anywhere_in_the_US-FF7A1A?style=flat-square&labelColor=0A0E14" alt="Open to work: full-time AI / ML, data and solutions roles, anywhere in the US">
 </p>
 
-<br>
+<p align="center">
+  <a href="https://www.iutsa.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/drive-dark.svg"><img src="assets/drive-light.svg" alt="Animated drive: a sports car numbered 26 races through a city past billboards reading AI agents, NLP and LLMs, and open to work. Click to drive the 3D version at iutsa.com." width="100%"></picture></a>
+  <br><sub>🏎️ <b>Press start:</b> click the road to drive through my 3D world at <a href="https://www.iutsa.com">iutsa.com</a></sub>
+</p>
 
 ## ⚡ Current season
 

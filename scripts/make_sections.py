@@ -12,7 +12,7 @@ import sys
 from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_art import ASSETS, HEAVY, JP, MONO, SANS, THEMES, burst, chip, slant_tag  # noqa: E402
+from make_art import ASSETS, HEAVY, JP, MONO, SANS, THEMES, burst, car, chip, slant_tag  # noqa: E402
 
 SPL = 'calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"'
 
@@ -273,13 +273,147 @@ def career(theme: str) -> str:
 <path d="{d}" fill="none" stroke="{t['panel']}" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round">
   <animate attributeName="stroke-dashoffset" values="0;-52" dur=".7s" repeatCount="indefinite"/>
 </path>
-<g>
-  <circle r="15" fill="{t['coral']}" opacity=".35"><animate attributeName="r" values="12;20;12" dur=".8s" repeatCount="indefinite"/></circle>
-  <circle r="9" fill="#fff" stroke="{t['ink']}" stroke-width="3"/>
-  <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" path="{d}"/>
-</g>
 {nodes}
+<g>
+  <g transform="translate(0 15) scale(.36)">{car(t, 'c', exhaust=False, wheel_dur=.25)}</g>
+  <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.88;1" calcMode="linear" path="{d}"/>
+</g>
 {labels}
+</svg>
+"""
+
+
+# ------------------------------------------------------------ drive scene
+BILLBOARDS = [("AI AGENTS", "teal"), ("NLP · LLMs", "violet"), ("OPEN TO WORK", "amber")]
+
+
+def drive(theme: str) -> str:
+    t = THEMES[theme]
+    dark = theme == "dark"
+    W, H = 1200, 340
+    rnd = random.Random(21)
+    road_y = 262
+    if dark:
+        sky = [("0", "#070A18"), (".6", "#1B1145"), ("1", "#3B1658")]
+        mount, mount2 = "#22194F", "#2C1F5E"
+        bld = ["#141B3A", "#18204A", "#1D2656"]
+        win = [t["amber"], t["teal"], "#FFE8A3"]
+        asphalt, lane = "#151826", "#E8ECF5"
+    else:
+        sky = [("0", "#FFE7C7"), (".55", "#FFC3B5"), ("1", "#FF9DB5")]
+        mount, mount2 = "#F2A29A", "#E98C93"
+        bld = ["#C98A9F", "#B97A93", "#D99AA8"]
+        win = ["#FFF6D9", "#FFFFFF", "#FFE08A"]
+        asphalt, lane = "#383848", "#FFFFFF"
+
+    # far mountains (tile 1200)
+    def ridge(seed, base, hi, lo):
+        r = random.Random(seed)
+        pts, x = [f"0,{base}"], 0
+        while x < 1200:
+            pts.append(f"{x},{base - r.uniform(lo, hi):.0f}")
+            x += r.uniform(60, 140)
+        pts += [f"1200,{base - (hi + lo) / 2:.0f}", f"1200,{base}"]
+        return " ".join(pts)
+
+    mountains = f'<polygon points="{ridge(3, road_y, 150, 70)}" fill="{mount}"/>'
+    hills = f'<polygon points="{ridge(8, road_y, 95, 40)}" fill="{mount2}"/>'
+
+    # city skyline tile
+    city, x = "", 0
+    while x < 1200:
+        w = rnd.uniform(40, 90)
+        h = rnd.uniform(60, 170)
+        top = road_y - h
+        city += f'<rect x="{x:.0f}" y="{top:.0f}" width="{w - 4:.0f}" height="{h:.0f}" fill="{rnd.choice(bld)}"/>'
+        for wy in range(int(top) + 10, road_y - 12, 16):
+            for wx in range(int(x) + 7, int(x + w - 12), 13):
+                if rnd.random() < .38:
+                    c = rnd.choice(win)
+                    blink = (f'<animate attributeName="opacity" values="1;.15;1" dur="{rnd.uniform(1.5, 4):.1f}s" repeatCount="indefinite"/>'
+                             if rnd.random() < .08 else "")
+                    city += f'<rect x="{wx}" y="{wy}" width="6" height="8" fill="{c}" opacity="{.85 if dark else .9}">{blink}</rect>'
+        if rnd.random() < .25:
+            city += f'<line x1="{x + w / 2:.0f}" y1="{top:.0f}" x2="{x + w / 2:.0f}" y2="{top - 22:.0f}" stroke="{rnd.choice(bld)}" stroke-width="3"/>' \
+                    f'<circle cx="{x + w / 2:.0f}" cy="{top - 23:.0f}" r="3" fill="#FF2E4D"><animate attributeName="opacity" values="1;.1;1" dur="1.4s" repeatCount="indefinite"/></circle>'
+        x += w
+
+    # near layer: lamps + billboards (tile 1200)
+    near = ""
+    for lx in (40, 440, 840):
+        near += (f'<line x1="{lx}" y1="{road_y}" x2="{lx}" y2="{road_y - 120}" stroke="{t["muted"]}" stroke-width="5"/>'
+                 f'<path d="M{lx},{road_y - 120} q0,-14 22,-14" fill="none" stroke="{t["muted"]}" stroke-width="5"/>'
+                 f'<ellipse cx="{lx + 26}" cy="{road_y - 132}" rx="12" ry="5" fill="{t["amber"]}"/>'
+                 + (f'<polygon points="{lx + 16},{road_y - 130} {lx + 36},{road_y - 130} {lx + 70},{road_y} {lx - 18},{road_y}" fill="{t["amber"]}" opacity=".10"/>' if dark else ""))
+    for (label, col), bx in zip(BILLBOARDS, (170, 570, 970)):
+        c = t[col]
+        bw = 210
+        near += (f'<line x1="{bx + 40}" y1="{road_y}" x2="{bx + 40}" y2="{road_y - 60}" stroke="{t["muted"]}" stroke-width="6"/>'
+                 f'<line x1="{bx + bw - 40}" y1="{road_y}" x2="{bx + bw - 40}" y2="{road_y - 60}" stroke="{t["muted"]}" stroke-width="6"/>'
+                 f'<g transform="translate({bx} {road_y - 132})"><polygon points="10,0 {bw + 10},0 {bw},72 0,72" fill="{t["panel"]}" stroke="#0B0F1F" stroke-width="4"/>'
+                 f'<polygon points="10,0 {bw + 10},0 {bw + 7},14 7,14" fill="{c}"/>'
+                 f'<text x="{bw / 2 + 5}" y="52" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="{24 if len(label) < 11 else 20}" fill="{c}">{escape(label)}'
+                 + (f'<animate attributeName="opacity" values="1;.55;1;1" keyTimes="0;.1;.2;1" dur="2.6s" repeatCount="indefinite"/>' if dark else "")
+                 + '</text></g>')
+
+    stars = ""
+    if dark:
+        for _ in range(45):
+            stars += (f'<circle cx="{rnd.uniform(0, W):.0f}" cy="{rnd.uniform(5, 130):.0f}" r="{rnd.uniform(.6, 1.8):.1f}" fill="#fff">'
+                      f'<animate attributeName="opacity" values=".2;1;.2" dur="{rnd.uniform(1.5, 4):.1f}s" begin="{-rnd.uniform(0, 4):.1f}s" repeatCount="indefinite"/></circle>')
+        orb = (f'<circle cx="930" cy="78" r="44" fill="#FFF3C4"/><circle cx="946" cy="66" r="44" fill="#1B1145" opacity=".0"/>'
+               f'<circle cx="930" cy="78" r="70" fill="#FFF3C4" opacity=".12"/>')
+    else:
+        orb = (f'<circle cx="930" cy="120" r="62" fill="#FFF1B8"/><circle cx="930" cy="120" r="92" fill="#FFF1B8" opacity=".35">'
+               f'<animate attributeName="r" values="86;100;86" dur="4s" repeatCount="indefinite"/></circle>')
+
+    speedlines = speed(rnd, "#fff" if dark else t["ink"], 14, road_y - 70, road_y + 50, 330, -260, dur=(.35, .7), op=(.25, .7))
+    tag, _ = slant_tag(28, 24, "▶ PRESS START", t["violet"], "#fff", size=13)
+
+    def layer(gid: str, dur: float) -> str:
+        return (f'<g><use href="#{gid}"/><use href="#{gid}" x="1200"/>'
+                f'<animateTransform attributeName="transform" type="translate" values="0 0;-1200 0" dur="{dur}s" repeatCount="indefinite"/></g>')
+
+    gauge_needle = (f'<g transform="translate(1110 78)"><circle r="46" fill="{t["panel"]}" stroke="#0B0F1F" stroke-width="4"/>'
+                    f'<path d="M-34,22 A40,40 0 1,1 34,22" fill="none" stroke="{t["line"]}" stroke-width="7" stroke-linecap="round"/>'
+                    f'<path d="M-34,22 A40,40 0 1,1 34,22" fill="none" stroke="url(#gauge)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="86 100"/>'
+                    f'<line x1="0" y1="0" x2="0" y2="-32" stroke="#FF2E4D" stroke-width="4" stroke-linecap="round">'
+                    f'<animateTransform attributeName="transform" type="rotate" values="70;88;76;92;70" dur="2.4s" repeatCount="indefinite"/></line>'
+                    f'<circle r="5" fill="#0B0F1F"/><text x="0" y="30" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="15" fill="{t["ink"]}">MAX</text></g>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Animated drive: a sports car numbered 26 races through a {'neon night' if dark else 'sunset'} city past billboards reading AI agents, NLP and LLMs, and open to work. Click to drive the 3D version at iutsa.com.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">{''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in sky)}</linearGradient>
+  <linearGradient id="gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t['teal']}"/><stop offset=".6" stop-color="{t['amber']}"/><stop offset="1" stop-color="#FF2E4D"/></linearGradient>
+  <pattern id="curb" width="48" height="10" patternUnits="userSpaceOnUse">
+    <rect width="24" height="10" fill="#FF2E4D"/><rect x="24" width="24" height="10" fill="#fff"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-48 0" dur=".3s" repeatCount="indefinite"/>
+  </pattern>
+  <pattern id="lane" width="120" height="8" patternUnits="userSpaceOnUse">
+    <rect width="64" height="6" fill="{lane}"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-120 0" dur=".3s" repeatCount="indefinite"/>
+  </pattern>
+  <clipPath id="c"><rect x="2" y="2" width="{W - 12}" height="{H - 12}" rx="10"/></clipPath>
+  <g id="mtn">{mountains}</g><g id="hill">{hills}</g><g id="city">{city}</g><g id="near">{near}</g>
+</defs>
+<rect x="10" y="10" width="{W - 12}" height="{H - 12}" rx="10" fill="{t['violet']}"/>
+<g clip-path="url(#c)">
+  <rect width="{W}" height="{H}" fill="url(#sky)"/>
+  {stars}{orb}
+  {layer('mtn', 70)}
+  {layer('hill', 45)}
+  {layer('city', 22)}
+  {layer('near', 6)}
+  <rect y="{road_y}" width="{W}" height="10" fill="url(#curb)"/>
+  <rect y="{road_y + 10}" width="{W}" height="{H - road_y}" fill="{asphalt}"/>
+  <rect y="{road_y + 38}" width="{W}" height="6" fill="url(#lane)"/>
+  {speedlines}
+  <g transform="translate(400 {road_y + 58})">{car(t, 'd', beam=dark)}</g>
+  {tag}
+  <text x="34" y="74" font-family="{SANS}" font-size="15" font-weight="600" fill="{'#fff' if dark else t['ink']}">Click to drive the 3D version of my world at <tspan font-weight="800" fill="{t['amber'] if dark else t['violet']}">iutsa.com</tspan></text>
+  {gauge_needle}
+</g>
+<rect x="2" y="2" width="{W - 12}" height="{H - 12}" rx="10" fill="none" stroke="#0B0F1F" stroke-width="3.5"/>
 </svg>
 """
 
@@ -289,6 +423,7 @@ def main() -> None:
     for theme in THEMES:
         (ASSETS / f"season-{theme}.svg").write_text(season(theme), encoding="utf-8")
         (ASSETS / f"career-{theme}.svg").write_text(career(theme), encoding="utf-8")
+        (ASSETS / f"drive-{theme}.svg").write_text(drive(theme), encoding="utf-8")
         for n, q in enumerate(QUESTS, 1):
             (ASSETS / "quests" / f"{q['slug']}-{theme}.svg").write_text(quest(q, n, theme), encoding="utf-8")
     print("ok")
