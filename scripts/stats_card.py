@@ -14,7 +14,7 @@ import sys
 from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_art import MONO, SANS, THEMES  # noqa: E402
+from make_art import HEAVY, MONO, SANS, THEMES  # noqa: E402
 
 # Markup and glue code say little about what someone builds.
 HIDDEN_LANGS = {"HTML", "CSS", "SCSS", "Jupyter Notebook", "Shell", "PowerShell", "Batchfile", "Makefile",
@@ -47,7 +47,7 @@ def load(path: str) -> dict:
 
 
 def pct(frac: float) -> str:
-    return "<1%" if frac < 0.005 else f"{frac * 100:.0f}%"
+    return "&lt;1%" if frac < 0.005 else f"{frac * 100:.0f}%"
 
 
 def card(s: dict, theme: str) -> str:
@@ -63,7 +63,7 @@ def card(s: dict, theme: str) -> str:
     for i, (label, value, col) in enumerate(stats):
         x = 48 + i * 200
         cells += (
-            f'<text x="{x}" y="118" font-family="{SANS}" font-size="44" font-weight="800" fill="{col}">{value:,}</text>'
+            f'<text x="{x}" y="118" font-family="{HEAVY}" font-size="44" font-weight="900" font-style="italic" fill="{col}">{value:,}</text>'
             f'<text x="{x + 2}" y="146" font-family="{SANS}" font-size="15" fill="{t["muted"]}">{label}</text>'
         )
     # language bar
@@ -88,9 +88,10 @@ def card(s: dict, theme: str) -> str:
     <stop offset="0" stop-color="{t['teal']}" stop-opacity=".10"/><stop offset="1" stop-color="{t['teal']}" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1.5"/>
+<rect x="10" y="10" width="{W - 12}" height="{H - 12}" rx="10" fill="{t['coral']}"/>
+<rect x="2" y="2" width="{W - 12}" height="{H - 12}" rx="10" fill="{t['panel']}" stroke="{t['ink']}" stroke-width="3"/>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="url(#glow)"/>
-<text x="48" y="54" font-family="{MONO}" font-size="13" letter-spacing="1.2" fill="{t['teal']}">GITHUB · LAST 12 MONTHS</text>
+<text x="48" y="54" font-family="{MONO}" font-size="13" letter-spacing="1.2" fill="{t['teal']}">SEASON STATS · LAST 12 MONTHS</text>
 <text x="{W - 48}" y="54" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t['muted']}">updated {today}</text>
 <line x1="848" y1="80" x2="848" y2="200" stroke="{t['line']}"/>
 {cells}
@@ -106,7 +107,7 @@ LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH
 
 
 def calendar(s: dict, theme: str) -> str:
-    """Contribution grid with a heartbeat-coloured scan line sweeping across it."""
+    """Contribution grid with a speed-streak scan sweeping across it."""
     t = THEMES[theme]
     cell, gap = 16, 4
     weeks = s["weeks"]
@@ -145,8 +146,9 @@ def calendar(s: dict, theme: str) -> str:
   </linearGradient>
   <clipPath id="grid"><rect x="{ox - 2}" y="{oy - 2}" width="{gw + 4}" height="{7 * (cell + gap)}"/></clipPath>
 </defs>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1.5"/>
-<text x="{ox}" y="40" font-family="{MONO}" font-size="13" letter-spacing="1.2" fill="{t['violet']}">CONTRIBUTION HEARTBEAT</text>
+<rect x="10" y="10" width="{W - 12}" height="{H - 12}" rx="10" fill="{t['coral']}"/>
+<rect x="2" y="2" width="{W - 12}" height="{H - 12}" rx="10" fill="{t['panel']}" stroke="{t['ink']}" stroke-width="3"/>
+<text x="{ox}" y="40" font-family="{MONO}" font-size="13" letter-spacing="1.2" fill="{t['violet']}">TRAINING LOG</text>
 <text x="{ox + gw}" y="40" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t['muted']}">{total:,} in the last year</text>
 {months}
 {cells}
