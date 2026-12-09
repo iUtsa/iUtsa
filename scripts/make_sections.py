@@ -12,7 +12,7 @@ import sys
 from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_art import ASSETS, HEAVY, JP, MONO, SANS, THEMES, burst, car, chip, slant_tag  # noqa: E402
+from make_art import ASSETS, HEAVY, JP, MONO, SANS, THEMES, burst, car, chip, focus_lines, slant_tag  # noqa: E402
 
 SPL = 'calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"'
 
@@ -418,12 +418,220 @@ def drive(theme: str) -> str:
 """
 
 
+# ------------------------------------------------------------ trophy room
+def cup(uid: str, ink: str) -> str:
+    bowl = "M-40,-112 L40,-112 C40,-72 22,-52 0,-50 C-22,-52 -40,-72 -40,-112Z"
+    return f"""<g>
+  <linearGradient id="gold{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4B0"/><stop offset=".45" stop-color="#FFC83D"/><stop offset="1" stop-color="#C98A0B"/></linearGradient>
+  <clipPath id="bowl{uid}"><path d="{bowl}"/></clipPath>
+  <path d="M-40,-102 C-66,-102 -66,-70 -28,-64" fill="none" stroke="{ink}" stroke-width="11" stroke-linecap="round"/>
+  <path d="M40,-102 C66,-102 66,-70 28,-64" fill="none" stroke="{ink}" stroke-width="11" stroke-linecap="round"/>
+  <path d="M-40,-102 C-66,-102 -66,-70 -28,-64" fill="none" stroke="url(#gold{uid})" stroke-width="6" stroke-linecap="round"/>
+  <path d="M40,-102 C66,-102 66,-70 28,-64" fill="none" stroke="url(#gold{uid})" stroke-width="6" stroke-linecap="round"/>
+  <rect x="-38" y="-16" width="76" height="16" rx="3" fill="#3B2A1A" stroke="{ink}" stroke-width="3"/>
+  <rect x="-26" y="-30" width="52" height="14" rx="2" fill="url(#gold{uid})" stroke="{ink}" stroke-width="3"/>
+  <path d="M-9,-30 L9,-30 L5,-52 L-5,-52Z" fill="url(#gold{uid})" stroke="{ink}" stroke-width="3"/>
+  <path d="{bowl}" fill="url(#gold{uid})" stroke="{ink}" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="0" cy="-112" rx="40" ry="6" fill="#E3A21A" stroke="{ink}" stroke-width="3"/>
+  <polygon points="0,-98 5,-87 17,-86 8,-78 11,-66 0,-72 -11,-66 -8,-78 -17,-86 -5,-87" fill="#fff" opacity=".9"/>
+  <g clip-path="url(#bowl{uid})"><rect x="-70" y="-120" width="14" height="80" fill="#fff" opacity=".7" transform="skewX(-20)">
+    <animate attributeName="x" values="-70;70;70" keyTimes="0;.4;1" dur="2.6s" repeatCount="indefinite"/></rect></g>
+</g>"""
+
+
+def medal(uid: str, kind: str, label: str, ink: str) -> str:
+    c1, c2, rib = (("#FFFFFF", "#9AA5B8", "#22D3EE") if kind == "silver" else ("#FFD3A6", "#A9592A", "#FF3D7F"))
+    return f"""<g>
+  <animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="2.4s" {SPL} repeatCount="indefinite"/>
+  <linearGradient id="m{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>
+  <polygon points="-22,0 -4,0 10,58 -8,58" fill="{rib}" stroke="{ink}" stroke-width="3"/>
+  <polygon points="22,0 4,0 -10,58 8,58" fill="{rib}" stroke="{ink}" stroke-width="3" opacity=".85"/>
+  <circle cx="0" cy="86" r="34" fill="url(#m{uid})" stroke="{ink}" stroke-width="3.5"/>
+  <circle cx="0" cy="86" r="24" fill="none" stroke="{ink}" stroke-width="2" opacity=".5"/>
+  <text x="0" y="96" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="26" fill="{ink}">{label}</text>
+</g>"""
+
+
+def trophy_room(theme: str) -> str:
+    import base64
+    t = THEMES[theme]
+    dark = theme == "dark"
+    W, H = 1200, 600
+    ink = "#0B0F1F" if dark else t["ink"]
+    floor = 540
+    rnd = random.Random(33)
+    png = base64.b64encode((ASSETS / "memoji.png").read_bytes()).decode()
+    tag, _ = slant_tag(30, 26, "VICTORY LAP · TROPHY ROOM", t["amber"], ink, size=13)
+
+    # confetti
+    conf = ""
+    cols = [t["teal"], t["violet"], t["coral"], t["amber"], "#fff" if dark else t["ink"]]
+    for _ in range(70):
+        x = rnd.uniform(20, W - 20)
+        d = rnd.uniform(3.5, 7)
+        b = -rnd.uniform(0, d)
+        w, h = rnd.choice([(6, 11), (8, 8), (5, 13)])
+        conf += (f'<g><animateTransform attributeName="transform" type="translate" values="{x:.0f} -20;{x + rnd.uniform(-60, 60):.0f} {H + 20}" '
+                 f'dur="{d:.1f}s" begin="{b:.1f}s" repeatCount="indefinite"/>'
+                 f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" fill="{rnd.choice(cols)}">'
+                 f'<animateTransform attributeName="transform" type="rotate" values="0;{rnd.choice([-1, 1]) * 360}" dur="{rnd.uniform(.8, 2):.1f}s" repeatCount="indefinite"/></rect></g>')
+
+    # fireworks
+    fw = ""
+    for k, (fx, fy, col) in enumerate([(220, 120, t["teal"]), (980, 110, t["violet"]), (640, 70, t["amber"]), (420, 60, t["coral"])]):
+        dots = "".join(f'<circle cx="{58 * math.cos(i * math.pi / 8):.1f}" cy="{58 * math.sin(i * math.pi / 8):.1f}" r="3.5" fill="{col}"/>'
+                       f'<line x1="{20 * math.cos(i * math.pi / 8):.1f}" y1="{20 * math.sin(i * math.pi / 8):.1f}" x2="{46 * math.cos(i * math.pi / 8):.1f}" y2="{46 * math.sin(i * math.pi / 8):.1f}" stroke="{col}" stroke-width="2.5" stroke-linecap="round"/>'
+                       for i in range(16))
+        fw += (f'<g transform="translate({fx} {fy})"><g opacity="0">'
+               f'<animateTransform attributeName="transform" type="scale" values=".1;1;1.15" keyTimes="0;.35;1" dur="2.4s" begin="{k * .6:.1f}s" repeatCount="indefinite"/>'
+               f'<animate attributeName="opacity" values="1;1;0" keyTimes="0;.5;1" dur="2.4s" begin="{k * .6:.1f}s" repeatCount="indefinite"/>{dots}</g></g>')
+
+    # spotlights
+    spots = ""
+    if dark:
+        for sx, a0, a1, dur in [(120, -38, -8, 6), (1080, 38, 8, 7)]:
+            spots += (f'<g transform="translate({sx} {floor})"><polygon points="0,0 -70,-620 70,-620" fill="url(#beam)">'
+                      f'<animateTransform attributeName="transform" type="rotate" values="{a0};{a1};{a0}" dur="{dur}s" {SPL} repeatCount="indefinite"/></polygon></g>')
+
+    # waving checkered flags
+    def flag(x, mirror):
+        sq = "".join(f'<rect x="{c * 14}" y="{r * 14}" width="14" height="14" fill="{ink if (r + c) % 2 == 0 else "#fff"}"/>'
+                     for r in range(4) for c in range(6))
+        sx = -1 if mirror else 1
+        return (f'<g transform="translate({x} 170) scale({sx} 1)"><line x1="0" y1="-10" x2="0" y2="{floor - 170}" stroke="{ink}" stroke-width="6" stroke-linecap="round"/>'
+                f'<g transform="translate(3 0)"><rect x="-1" y="-1" width="86" height="58" fill="none" stroke="{ink}" stroke-width="3"/>{sq}'
+                f'<animateTransform attributeName="transform" type="skewY" values="0;-8;0;6;0" dur="1.4s" additive="sum" repeatCount="indefinite"/></g></g>')
+
+    steps = [
+        dict(x=440, w=320, top=330, n="1", fill=t["amber"], l1="HACKHARVARD 2023", l2="Best API Integration · Edith GPT"),
+        dict(x=200, w=240, top=400, n="2", fill=t["teal"], l1="RESEARCH SYMPOSIUM", l2="Stockton 2025 · presenter"),
+        dict(x=760, w=240, top=430, n="3", fill=t["violet"], l1="TRACKTHON 2020", l2="Top-10 finalist · BRAC University"),
+    ]
+    podium = ""
+    for s in steps:
+        x, w, top = s["x"], s["w"], s["top"]
+        tall = floor - top > 150
+        ny = top + (78 if tall else 56)
+        y1 = ny + (26 if tall else 22)
+        y2 = y1 + (20 if tall else 18)
+        podium += (f'<rect x="{x}" y="{top}" width="{w}" height="{floor - top}" fill="{s["fill"]}" stroke="{ink}" stroke-width="4"/>'
+                   f'<rect x="{x}" y="{top}" width="{w}" height="14" fill="#fff" opacity=".35"/>'
+                   f'<text x="{x + w / 2}" y="{ny}" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="{64 if tall else 48}" fill="{ink}">{s["n"]}</text>'
+                   f'<text x="{x + w / 2}" y="{y1}" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="15" letter-spacing="1" fill="{ink}">{s["l1"]}</text>'
+                   f'<text x="{x + w / 2}" y="{y2}" text-anchor="middle" font-family="{SANS}" font-weight="700" font-size="13" fill="{ink}">{escape(s["l2"])}</text>')
+
+    mw = 165
+    mh = mw * 431 / 315
+    memoji = (f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur=".9s" {SPL} repeatCount="indefinite"/>'
+              f'<image href="data:image/png;base64,{png}" x="{548 - mw / 2:.0f}" y="{330 - mh + 6:.0f}" width="{mw}" height="{mh:.0f}"/></g>')
+    trophy = (f'<g transform="translate(688 330)"><g>'
+              f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="1.8s" {SPL} repeatCount="indefinite"/>{cup("a", ink)}</g></g>')
+    sparkle = ""
+    for sx, sy, b in [(640, 190, 0), (740, 205, .7), (700, 170, 1.4), (590, 215, 2.0)]:
+        sparkle += (f'<path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="{t["amber"]}" transform="translate({sx} {sy})" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="{b}s" repeatCount="indefinite"/></path>')
+
+    plaque = (f'<g transform="translate(40 300) rotate(-4)"><rect width="140" height="150" rx="8" fill="{t["panel"]}" stroke="{ink}" stroke-width="3.5"/>'
+              f'<rect width="140" height="30" rx="8" fill="{t["coral"]}"/><rect y="22" width="140" height="8" fill="{t["coral"]}"/>'
+              f'<text x="70" y="21" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="12" letter-spacing="1.5" fill="#fff">HALL OF FAME</text>'
+              f'<text x="70" y="70" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="30" fill="{t["coral"]}">TOP 20</text>'
+              f'<text x="70" y="96" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="13" fill="{t["ink"]}">NHSPC 2017</text>'
+              f'<text x="70" y="116" text-anchor="middle" font-family="{SANS}" font-size="11.5" fill="{t["muted"]}">National High School</text>'
+              f'<text x="70" y="131" text-anchor="middle" font-family="{SANS}" font-size="11.5" fill="{t["muted"]}">Programming Contest, BD</text></g>')
+
+    bg = (f'<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090C1C"/><stop offset="1" stop-color="#24124A"/></linearGradient>'
+          if dark else
+          f'<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4DD"/><stop offset="1" stop-color="#FFD9C2"/></linearGradient>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Trophy room: Arnab on the first-place podium beside a gold trophy for HackHarvard 2023, Best API Integration. Second place: Stockton Research Symposium 2025 presenter. Third place: Trackthon 2020 top-10 finalist. Hall of fame: NHSPC 2017 top 20 in Bangladesh.">
+<defs>{bg}
+  <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <pattern id="ht" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5.5" cy="5.5" r="2.3" fill="{t['amber']}"/></pattern>
+  <radialGradient id="htmask" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <mask id="htm"><rect width="{W}" height="{H}" fill="url(#htmask)"/></mask>
+  <pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+    <rect width="22" height="44" fill="{t['coral']}"/><rect x="22" width="22" height="44" fill="{t['bg']}"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-44 0" dur=".9s" repeatCount="indefinite" additive="sum"/>
+  </pattern>
+  <clipPath id="c"><rect x="2" y="2" width="{W - 12}" height="{H - 12}" rx="10"/></clipPath>
+</defs>
+<rect x="10" y="10" width="{W - 12}" height="{H - 12}" rx="10" fill="{t['amber']}"/>
+<g clip-path="url(#c)">
+  <rect width="{W}" height="{H}" fill="url(#bgg)"/>
+  <g fill="{t['amber']}" opacity="{.18 if dark else .25}"><path d="{focus_lines(600, 260, 90, 7, r0=(160, 260))}"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 600 260;360 600 260" dur="80s" repeatCount="indefinite"/></g>
+  <rect width="{W}" height="{H}" fill="url(#ht)" mask="url(#htm)" opacity=".3"/>
+  {spots}{fw}
+  {flag(1105, True)}{flag(95, False)}
+  {plaque}
+  <g transform="translate(600 255)"><polygon points="{burst(18, 150, 110, 4)}" fill="{t['coral']}" opacity=".9" stroke="{ink}" stroke-width="3">
+    <animateTransform attributeName="transform" type="rotate" values="0;360" dur="40s" repeatCount="indefinite"/></polygon></g>
+  {memoji}{trophy}{sparkle}
+  <g transform="translate(330 196) rotate(-10)"><polygon points="0,0 120,0 112,26 -8,26" fill="{t['violet']}" stroke="{ink}" stroke-width="3"/>
+    <text x="56" y="19" text-anchor="middle" font-family="{HEAVY}" font-weight="900" font-size="15" letter-spacing="2" fill="#fff">WINNER!</text>
+    <animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur=".9s" additive="sum" repeatCount="indefinite"/></g>
+  {podium}
+  <g transform="translate(320 272)">{medal("s", "silver", "2", ink)}</g>
+  <g transform="translate(880 302)">{medal("b", "bronze", "3", ink)}</g>
+  <g transform="translate(1090 {floor}) scale(.55)">{car(t, 'tr', bounce=False, exhaust=False, wheel_dur=99)}</g>
+  <rect y="{floor}" width="{W}" height="{H - floor}" fill="url(#stripes)"/>
+  <rect y="{floor}" width="{W}" height="4" fill="{ink}"/>
+  {conf}
+  {tag}
+  <text x="{W - 40}" y="48" text-anchor="end" font-family="{JP}" font-size="16" font-weight="700" letter-spacing="3" fill="{t['muted']}">表彰式</text>
+</g>
+<rect x="2" y="2" width="{W - 12}" height="{H - 12}" rx="10" fill="none" stroke="{ink}" stroke-width="3.5"/>
+</svg>
+"""
+
+
+PIT = [("🌍", "FOUNDING VP", "International Student Org.", "Stockton · 2022 – 2024", "teal"),
+       ("🤝", "PEER MENTOR", "Success Scholars Program", "Stockton · 2022 – 2024", "violet"),
+       ("🎵", "SECRETARY", "Bengali Student Association", "Stockton · 2023 – 2024", "coral"),
+       ("📷", "OFF THE TRACK", "Photography, music & travel", "Sylhet → New Jersey", "amber")]
+
+
+def pit_crew(theme: str) -> str:
+    t = THEMES[theme]
+    dark = theme == "dark"
+    W, H = 1200, 270
+    ink = "#0B0F1F" if dark else t["ink"]
+    tag, _ = slant_tag(30, 24, "PIT CREW · COMMUNITY", t["teal"], ink, size=13)
+    cards = ""
+    for i, (icon, role, org, when, col) in enumerate(PIT):
+        x = 34 + i * 288
+        c = t[col]
+        cards += f"""<g transform="translate({x} 74)">
+  <animateTransform attributeName="transform" type="translate" values="{x} 74;{x} 66;{x} 74" dur="2.2s" begin="{i * .35:.2f}s" {SPL} repeatCount="indefinite"/>
+  <polygon points="22,8 278,8 262,170 6,170" fill="{c}"/>
+  <polygon points="16,0 272,0 256,162 0,162" fill="{t['panel']}" stroke="{ink if not dark else t['ink']}" stroke-width="3"/>
+  <circle cx="52" cy="46" r="27" fill="{c}" stroke="{ink}" stroke-width="3"/>
+  <text x="52" y="57" text-anchor="middle" font-size="29">{icon}</text>
+  <text x="92" y="38" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{c}">CREW 0{i + 1}</text>
+  <text x="92" y="60" font-family="{HEAVY}" font-weight="900" font-style="italic" font-size="{15 if len(role) < 16 else 12.5}" fill="{t['ink']}">{escape(role)}</text>
+  <text x="24" y="108" font-family="{SANS}" font-weight="700" font-size="15" fill="{t['ink']}">{escape(org)}</text>
+  <text x="22" y="132" font-family="{SANS}" font-size="13.5" fill="{t['muted']}">{escape(when)}</text>
+</g>"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Pit crew: Founding Vice-President, Stockton International Student Organization; Peer Mentor, Success Scholars Program; Secretary, Bengali Student Association; off the track: photography, music and travel, from Sylhet to New Jersey.">
+<defs>
+  <pattern id="lane" width="60" height="6" patternUnits="userSpaceOnUse"><rect width="34" height="6" fill="{t['amber']}"/>
+    <animateTransform attributeName="patternTransform" type="translate" values="0 0;-60 0" dur=".6s" repeatCount="indefinite"/></pattern>
+</defs>
+{tag}
+<text x="{W - 30}" y="44" text-anchor="end" font-family="{JP}" font-size="15" font-weight="700" letter-spacing="3" fill="{t['muted']}">ピットクルー</text>
+<rect x="0" y="{H - 14}" width="{W}" height="6" fill="url(#lane)"/>
+{cards}
+</svg>
+"""
+
+
 def main() -> None:
     (ASSETS / "quests").mkdir(parents=True, exist_ok=True)
     for theme in THEMES:
         (ASSETS / f"season-{theme}.svg").write_text(season(theme), encoding="utf-8")
         (ASSETS / f"career-{theme}.svg").write_text(career(theme), encoding="utf-8")
         (ASSETS / f"drive-{theme}.svg").write_text(drive(theme), encoding="utf-8")
+        (ASSETS / f"trophies-{theme}.svg").write_text(trophy_room(theme), encoding="utf-8")
+        (ASSETS / f"pitcrew-{theme}.svg").write_text(pit_crew(theme), encoding="utf-8")
         for n, q in enumerate(QUESTS, 1):
             (ASSETS / "quests" / f"{q['slug']}-{theme}.svg").write_text(quest(q, n, theme), encoding="utf-8")
     print("ok")
