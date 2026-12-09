@@ -1,7 +1,7 @@
 <a href="https://www.iutsa.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Arnab Das Utsa: I build AI agents and research tools, and study the language of health." width="100%">
+    <img src="assets/header-light.svg" alt="Memoji of Arnab waving inside a glowing portal. Arnab Das Utsa: I build AI agents and research tools, and study the language of health." width="100%">
   </picture>
 </a>
 
