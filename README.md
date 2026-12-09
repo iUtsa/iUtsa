@@ -1,114 +1,143 @@
-<!-- Profile Image -->
+<a href="https://www.iutsa.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" alt="Arnab Das Utsa: I build AI agents and research tools, and study the language of health." width="100%">
+  </picture>
+</a>
+
 <p align="center">
-  <img id="profile-pic" src="https://github.com/iUtsa/Project-1-Stats/blob/main/Stats-Library/Results/8EFD2ECE-1977-493A-97C3-2B6B9EB6B6DD.png?raw=true" width="150" height="auto" style="border-radius: 50%; box-shadow: 0 0 20px #ff9800; transition: transform 0.3s ease-in-out;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=2800&pause=1200&color=2DD4BF&center=true&vCenter=true&width=760&height=36&lines=AI+agents+that+remove+real+business+work;Clinical+NLP+%2B+LLM+agents+%40+HEART+Lab;Co-founder+%26+CTO+%40+Trinect;Open+to+full-time+AI+%2F+ML+roles+in+the+US">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=2800&pause=1200&color=0D9488&center=true&vCenter=true&width=760&height=36&lines=AI+agents+that+remove+real+business+work;Clinical+NLP+%2B+LLM+agents+%40+HEART+Lab;Co-founder+%26+CTO+%40+Trinect;Open+to+full-time+AI+%2F+ML+roles+in+the+US" alt="AI agents that remove real business work. Clinical NLP and LLM agents at HEART Lab. Co-founder and CTO at Trinect. Open to full-time AI / ML roles in the US.">
+  </picture>
 </p>
 
-<h1 align="center">
-  Hello World! <br>I'm Arnab Das Utsa 
-  <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Hi.gif" height="30px" />
-</h1>
-
-<!-- Typing Effect -->
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&duration=3500&pause=500&center=true&width=500&lines=CS+Student+at+Stockton+University;AI+%26+ML+Enthusiast;Full-Stack+Developer;Musician+%7C+Photographer+%7C+Traveler;Open+Source+%7C+Research+%7C+Hackathon+Lover" alt="Typing SVG"/>
+  <a href="https://www.iutsa.com"><img src="https://img.shields.io/badge/iutsa.com-0A0E14?style=for-the-badge&logo=googlechrome&logoColor=2DD4BF" alt="Website"></a>
+  <a href="https://www.linkedin.com/in/arnab-das-utsa-0b57a81a4/"><img src="https://img.shields.io/badge/LinkedIn-0A0E14?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNCIgZmlsbD0iIzVFQThGRiIvPjx0ZXh0IHg9IjEyIiB5PSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMEEwRTE0Ij5pbjwvdGV4dD48L3N2Zz4%3D" alt="LinkedIn"></a>
+  <a href="https://orcid.org/0009-0008-0525-6618"><img src="https://img.shields.io/badge/ORCID-0A0E14?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID"></a>
+  <a href="https://huggingface.co/nimbus1011"><img src="https://img.shields.io/badge/Hugging_Face-0A0E14?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face"></a>
+  <a href="https://x.com/iADUtsa"><img src="https://img.shields.io/badge/@iADUtsa-0A0E14?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+  <a href="mailto:utsa.arnab@gmail.com"><img src="https://img.shields.io/badge/Email-0A0E14?style=for-the-badge&logo=gmail&logoColor=FB7185" alt="Email"></a>
+  <a href="https://www.iutsa.com/static/files/arnab-das-utsa-resume.pdf"><img src="https://img.shields.io/badge/Résumé-0A0E14?style=for-the-badge&logo=readthedocs&logoColor=A78BFA" alt="Résumé"></a>
 </p>
 
-<!-- Social Buttons -->
 <p align="center">
-  <a href="https://iutsa.vercel.app" target="_blank">
-    <img src="https://img.shields.io/badge/Website-iUtsa-blue?style=for-the-badge&logo=Google-Chrome&logoColor=white" alt="Website" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-  </a>
-  <a href="https://www.linkedin.com/in/arnab-das-utsa-0b57a81a4/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-  </a>
-  <a href="https://github.com/iUtsa" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github" alt="GitHub" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-  </a>
-  <a href="mailto:utsaa@go.stockton.edu">
-    <img src="https://img.shields.io/badge/Email-utsaa@go.stockton.edu-red?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-  </a>
-  <a href="https://buymeacoffee.com/iutsa" target="_blank">
-    <img src="https://img.shields.io/badge/BuyMeACoffee-Fuel_My_Coding-orange?style=for-the-badge&logo=buy-me-a-coffee" alt="BuyMeACoffee" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-  </a>
-
-<hr>
+  <img src="https://img.shields.io/badge/●_open_to_work-full--time_AI_%2F_ML,_data_%26_solutions_roles_·_anywhere_in_the_US-2DD4BF?style=flat-square&labelColor=0A0E14" alt="Open to work: full-time AI / ML, data and solutions roles, anywhere in the US">
 </p>
-<h2 style="cursor: pointer; color: #FF5722;">🧠 Tech Stack</h2>
-<p align="center" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;"> <img src="https://skillicons.dev/icons?i=java" alt="Java" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=python" alt="Python" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=html" alt="HTML" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=css" alt="CSS" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=react" alt="React" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=flask" alt="Flask" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=spring" alt="Spring" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=git" alt="Git" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=github" alt="GitHub" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://skillicons.dev/icons?i=firebase" alt="Firebase" width="48" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"> </p>
 
-<hr style="border: 1px solid #ccc;">
+<br>
+
+## ⚡ Right now
+
+- 🚀 **Co-founder & CTO at [Trinect](https://trinect.org)**, a New Jersey software company. I lead engineering on [**LabSpace**](https://labspacetrinect.tech), a research workspace, and **PunchMan**, a kiosk time clock for shift teams.
+- 🧠 **NLP researcher at the HEART Lab, Stockton University.** Clinical NLP for dementia care, LLM agents for literature review, and structure-aware language models.
+- 🤖 **Shipped two production AI agents at Spencer's & Spirit Halloween.** A BRD agent cut documentation turnaround by **50%**, and a PTO agent cut scheduling coordination by **~70%**.
+- 🎓 **B.S. Computer Science, Stockton University** (May 2026).
+
+## 🛠️ Featured work
+
+<p align="center">
+  <a href="https://github.com/iUtsa/casual-world-editor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/casual-world-editor-dark.svg"><img src="assets/cards/casual-world-editor-light.svg" alt="Casual World Editor: point a camera at the real world or describe an imagined one, ask what if, and get a real simulation checked against theory." width="49%"></picture></a>
+  <a href="https://github.com/iUtsa/adrd-multiagent-review"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/adrd-multiagent-review-dark.svg"><img src="assets/cards/adrd-multiagent-review-light.svg" alt="ADRD Multi-Agent Review: three reviewer agents, an adjudicator and a verifier screen dementia literature. 1,855 records screened, 408 included." width="49%"></picture></a>
+  <a href="https://github.com/iUtsa/ssaa-for-ScientificDoc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/ssaa-dark.svg"><img src="assets/cards/ssaa-light.svg" alt="SSAA: structure-conditioned sparse attention, 12.3% lower PubMed perplexity than content-only attention." width="49%"></picture></a>
+  <a href="https://labspacetrinect.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/labspace-dark.svg"><img src="assets/cards/labspace-light.svg" alt="LabSpace by Trinect: a research workspace from finding a lab to submitting the paper." width="49%"></picture></a>
+  <a href="https://huggingface.co/nimbus1011/nova-slm-204M"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/nova-slm-dark.svg"><img src="assets/cards/nova-slm-light.svg" alt="NOVA-SLM: a 204M-parameter scientific language model on Hugging Face." width="49%"></picture></a>
+  <a href="https://devpost.com/software/edith-brshpa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/edithgpt-dark.svg"><img src="assets/cards/edithgpt-light.svg" alt="Edith GPT: AI calendar, winner of Best API Integration at HackHarvard 2023." width="49%"></picture></a>
+</p>
 
 <details>
-  <summary><h2 style="cursor: pointer; color: #FF5722;">🧠 About Me</h2></summary>
-  <p>
-    I am a passionate <strong>Computer Science student</strong> at <strong>Stockton University</strong> exploring the worlds of <strong>software development, machine learning</strong>, and <strong>creative innovation</strong>. I love building apps that solve real problems, contribute to communities, and express creativity.
-  </p>
-  <ul>
-    <li>🏆 Hack Harvard Winner (Best API Integration)</li>
-    <li>🧠 Researcher at HEART Lab (AI + SNOMED CT)</li>
-    <li>🧑‍🏫 Student Tutor, Peer Mentor, and Tech Assistant</li>
-    <li>🎨 I enjoy photography, traveling, and music in my downtime</li>
-  </ul>
+<summary><b>More things I've built</b></summary>
+<br>
+
+| Project | What it is | Stack |
+|---|---|---|
+| [**Finance Manager**](https://github.com/iUtsa/MonthlyExpenses) | Multi-user budgeting app with AI receipt and pay-stub reading, cash-flow forecasts and net-worth tracking. [Live](https://monthly-expenses-maqc.onrender.com) | Node.js · Postgres · vision LLMs |
+| **PunchMan** (Trinect) | Kiosk time clock with PIN, fingerprint and face check-in, timesheets and payroll exports | Product |
+| [**IFLLM study site**](https://github.com/iUtsa/llm-implicit-feedback-review) | Bug fixes, security hardening and a UI/UX pass on an eye-gaze LLM-feedback research site | PHP · JavaScript |
+| [**StorePro**](https://github.com/iUtsa/StorePro_fullstack) | Shift scheduling and client booking for a real salon client | Flask · MySQL |
+| [**Nimbus AI**](https://github.com/iUtsa/NimbusAI-v1.0-Dark-Matter) | Fine-tuned conversational assistant trained on my own data | PyTorch · Transformers |
+| [**BattleX TCG**](https://github.com/iUtsa/BattleX-PokemonTCG) | Turn-based trading-card battle game | Java · Swing |
+
 </details>
 
-<hr>
+## 🔬 Research
 
-<details>
-  <summary><h2 style="cursor: pointer; color: #009688;">🏗 Projects</h2></summary>
+> Language technology for health, mostly with the **HEART Lab** at Stockton University. [ORCID](https://orcid.org/0009-0008-0525-6618)
 
-<div align="center"> <!-- EdithGPT --> <a href="https://devpost.com/software/edith-brshpa" target="_blank" style="text-decoration: none;"> <div style="display: inline-block; width: 270px; margin: 10px; padding: 20px; border-radius: 15px; background: #1f1f1f; color: white; box-shadow: 0 0 15px rgba(0,0,0,0.4); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://img.icons8.com/fluency/48/ai.png" width="48" alt="EdithGPT" /> <h3 style="margin-bottom: 8px;">🎯 EdithGPT</h3> <p style="font-size: 14px;">AI-powered calendar assistant made at <strong>HackHarvard</strong>.</p> <p><img src="https://img.shields.io/badge/Winner-Best_API_Integration-brightgreen?style=flat-square" /></p> <p style="font-size: 13px; opacity: 0.8;">Tech: JavaScript · TypeScript · Python · HTML5</p> </div> </a> <!-- StorePro --> <a href="https://github.com/iUtsa/StorePro_fullstack" target="_blank" style="text-decoration: none;"> <div style="display: inline-block; width: 270px; margin: 10px; padding: 20px; border-radius: 15px; background: #1f1f1f; color: white; box-shadow: 0 0 15px rgba(0,0,0,0.4); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://img.icons8.com/external-flat-juicy-fish/60/nail-art.png" width="48" alt="StorePro" /> <h3 style="margin-bottom: 8px;">💅 StorePro</h3> <p style="font-size: 14px;">Salon shift scheduler and client booking system.</p> <p style="font-size: 13px; opacity: 0.8;">Tech: Flask · MySQL · JavaScript · HTML/CSS</p> </div> </a> <!-- Dementia Dictionary --> <a href="https://github.com/iUtsa/dementia-terminology-dictionary" target="_blank" style="text-decoration: none;"> <div style="display: inline-block; width: 270px; margin: 10px; padding: 20px; border-radius: 15px; background: #1f1f1f; color: white; box-shadow: 0 0 15px rgba(0,0,0,0.4); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://img.icons8.com/dusk/64/brain.png" width="48" alt="Dementia Dictionary" /> <h3 style="margin-bottom: 8px;">🧠 Dementia Dictionary</h3> <p style="font-size: 14px;">Glossary for dementia care with A–Z navigation & search.</p> <p style="font-size: 13px; opacity: 0.8;">Tech: HTML5 · CSS3 · JavaScript</p> </div> </a> <!-- NimbusAI --> <a href="https://github.com/iUtsa/NimbusAI-v1.0-Dark-Matter" target="_blank" style="text-decoration: none;"> <div style="display: inline-block; width: 270px; margin: 10px; padding: 20px; border-radius: 15px; background: #1f1f1f; color: white; box-shadow: 0 0 15px rgba(0,0,0,0.4); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <img src="https://img.icons8.com/external-prettycons-lineal-prettycons/60/external-ai-artificial-intelligence-prettycons-lineal-prettycons.png" width="48" alt="NimbusAI" /> <h3 style="margin-bottom: 8px;">🌩️ NimbusAI</h3> <p style="font-size: 14px;">Smart virtual assistant using AI & voice recognition.</p> <p style="font-size: 13px; opacity: 0.8;">Tech: Python · PyTorch · Transformer · Fine_tuning</p> </div> </a> </div>
-</details>
+| | Project | Highlights |
+|---|---|---|
+| 🧩 | [**ADRD multi-agent scoping review**](https://github.com/iUtsa/adrd-multiagent-review) | LangGraph panel of 3 reviewer agents on different models + adjudicator + verifier, measured against a 3-reviewer human gold standard of 268 articles |
+| 📐 | [**SSAA: structure-conditioned sparse attention**](https://github.com/iUtsa/ssaa-for-ScientificDoc) | No in-domain gain, but **12.3% lower perplexity** on PubMed when trained on arXiv CS, growing with domain distance |
+| 🧠 | [**ELMHA-AI**](https://github.com/iUtsa/ELMHA-AI) | Linguistic markers of Alzheimer's with SNOMED CT term mapping and a caregiver-facing site that explains the outputs |
+| 💬 | [**Early linguistic signals of anxiety**](https://github.com/iUtsa/Early-linguistic-pattern-social-socialAnxiety-post-NLP) | Preprint [arXiv:2601.11758](https://arxiv.org/abs/2601.11758v1), now being re-run under a stricter, audited protocol. Presented at the Stockton Research Symposium 2025 |
 
-<hr>
+## 💼 Experience
 
-<details>
-  <summary><h2 style="cursor: pointer; color: #9C27B0;">🏆 Achievements</h2></summary>
-  <ul>
-    <li>🥇 <strong>Hack Harvard 2023</strong> – Best API Integration</li>
-    <li>🏅 <strong>Trackthon 2020</strong> – Top 10 Finalist</li>
-    <li>🥈 <strong>NHSPC 2017</strong> – Top 20 Nationwide (Bangladesh)</li>
-  </ul>
-</details>
+| When | Role | |
+|---|---|---|
+| 2026 – now | **Co-founder & CTO**, Trinect LLC | LabSpace, PunchMan |
+| Sep – Nov 2026 | **Data Analyst, OMS**, Spencer's & Spirit Halloween | Order-management and omni-channel fulfillment data at Halloween peak |
+| Jun – Aug 2026 | **AI Engineer Intern**, Spencer's & Spirit Halloween | BRD agent (−50% turnaround), PTO agent (~70% less coordination) |
+| Sep 2024 – now | **NLP Researcher**, HEART Lab, Stockton | Clinical NLP, LLM agents, language models |
+| Jun – Jul 2025 | **Data Integration Developer Intern**, Spencer's & Spirit Halloween | MuleSoft and Apache Hop pipelines, REST API proofs of concept |
+| 2022 – 2025 | **CS & Math Tutor**, Stockton University | Java, C++, DSA, calculus, discrete math |
 
-<hr>
-
-<details>
-  <summary><h2 style="cursor: pointer; color: #607D8B;">📚 Education</h2></summary>
-  <ul>
-    <li>🎓 <strong>B.Sc. in Computer Science</strong><br>
-    Stockton University, Galloway, NJ<br>
-    <em>(Sept 2022 – Dec 2025 Expected)</em></li>
-  </ul>
-</details>
-
-<hr>
-
-## 📈 GitHub Stats
+## 🧰 Toolbox
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=iUtsa&show_icons=true&theme=radical" width="48%">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=iUtsa&layout=compact&theme=radical" width="40%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cpytorch%2Csklearn%2Cjava%2Ccpp%2Cc%2Cts%2Cjs%2Creact%2Cnodejs%2Cfastapi%2Cflask%2Cthreejs%2Cpostgres%2Cmysql%2Cfirebase%2Cdocker%2Clinux%2Cgit%2Cgithubactions&perline=10&theme=dark">
+    <img src="https://skillicons.dev/icons?i=python%2Cpytorch%2Csklearn%2Cjava%2Ccpp%2Cc%2Cts%2Cjs%2Creact%2Cnodejs%2Cfastapi%2Cflask%2Cthreejs%2Cpostgres%2Cmysql%2Cfirebase%2Cdocker%2Clinux%2Cgit%2Cgithubactions&perline=10&theme=light" alt="Python, PyTorch, scikit-learn, Java, C++, C, TypeScript, JavaScript, React, Node.js, FastAPI, Flask, Three.js, PostgreSQL, MySQL, Firebase, Docker, Linux, Git, GitHub Actions">
+  </picture>
 </p>
-
-<hr>
-
-## 📬 Contact Me
 
 <p align="center">
-  <a href="mailto:utsaa@go.stockton.edu"><img src="https://img.icons8.com/color/48/gmail--v1.png" width="40" /></a>
-  <a href="https://www.linkedin.com/in/arnab-das-utsa-0b57a81a4/"><img src="https://img.icons8.com/color/48/linkedin.png" width="40" /></a>
-  <a href="https://iutsa.vercel.app"><img src="https://img.icons8.com/ios-filled/50/domain.png" width="40" /></a>
-  <a href="https://buymeacoffee.com/iutsa"><img src="https://img.icons8.com/?size=96&id=12860&format=png" width="40" /></a>
+  <img src="https://img.shields.io/badge/LangGraph-0A0E14?style=flat-square&logo=langgraph&logoColor=2DD4BF" alt="LangGraph">
+  <img src="https://img.shields.io/badge/LangChain-0A0E14?style=flat-square&logo=langchain&logoColor=2DD4BF" alt="LangChain">
+  <img src="https://img.shields.io/badge/Hugging_Face-0A0E14?style=flat-square&logo=huggingface&logoColor=FFD21E" alt="Hugging Face">
+  <img src="https://img.shields.io/badge/Transformers-0A0E14?style=flat-square&logo=huggingface&logoColor=FFD21E" alt="Transformers">
+  <img src="https://img.shields.io/badge/Gemini-0A0E14?style=flat-square&logo=googlegemini&logoColor=A78BFA" alt="Gemini">
+  <img src="https://img.shields.io/badge/OpenAI_API-0A0E14?style=flat-square" alt="OpenAI API">
+  <img src="https://img.shields.io/badge/Claude_Code-0A0E14?style=flat-square&logo=claude&logoColor=D97757" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Copilot_Studio-0A0E14?style=flat-square" alt="Microsoft Copilot Studio">
+  <img src="https://img.shields.io/badge/MuleSoft-0A0E14?style=flat-square" alt="MuleSoft Anypoint Studio">
+  <img src="https://img.shields.io/badge/Apache_Hop-0A0E14?style=flat-square&logo=apache&logoColor=FB7185" alt="Apache Hop">
+  <img src="https://img.shields.io/badge/Power_BI-0A0E14?style=flat-square" alt="Power BI">
+  <img src="https://img.shields.io/badge/Pandas-0A0E14?style=flat-square&logo=pandas&logoColor=A78BFA" alt="Pandas">
 </p>
 
-<hr>
+## 📈 On GitHub
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Open%20Source-Contributor-green?style=for-the-badge&logo=github" />
-  <img src="https://img.shields.io/badge/Problem%20Solver-Active-blue?style=for-the-badge&logo=codewars" />
-  <img src="https://img.shields.io/badge/Musician-Hobbyist-orange?style=for-the-badge&logo=spotify" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iUtsa/iUtsa/output/stats-dark.svg">
+    <img src="https://raw.githubusercontent.com/iUtsa/iUtsa/output/stats-light.svg" alt="GitHub stats for the last 12 months" width="100%">
+  </picture>
 </p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-dark.svg">
+    <img src="https://raw.githubusercontent.com/iUtsa/iUtsa/output/calendar-light.svg" alt="My contribution calendar for the last year" width="100%">
+  </picture>
+</p>
 
-⭐ If you like my work, consider giving it a ⭐ and let's connect for future collaborations!
+## 🏆 Awards & community
+
+- 🥇 **HackHarvard 2023**, Best API Integration ([Edith GPT](https://devpost.com/software/edith-brshpa))
+- 🎤 **Stockton Research Symposium 2025**, research presenter
+- 🏅 **Trackthon 2020**, top-10 finalist, BRAC University, Dhaka · **NHSPC 2017**, top 20 nationwide, Bangladesh
+- 🌍 Founding Vice-President, Stockton International Student Organization · Peer Mentor, Success Scholars Program
+- 📷 Off the keyboard: photography ([@arnabs_eyes](https://www.instagram.com/arnabs_eyes/)), music and travel. From Sylhet to New Jersey.
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <img src="assets/footer-light.svg" alt="" width="100%">
+</picture>
+
+<p align="center">
+  <b>Hiring for AI, data or solutions work?</b> <a href="mailto:utsa.arnab@gmail.com">Let's talk</a> · or explore my world at <a href="https://www.iutsa.com">iutsa.com</a>
+</p>
