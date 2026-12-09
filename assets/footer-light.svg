@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" viewBox="0 0 1200 90" role="img" aria-label="Heartbeat divider">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0D9488" stop-opacity="0"/><stop offset=".2" stop-color="#0D9488"/>
+    <stop offset=".8" stop-color="#7C3AED"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<style>
+  .trace { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 6s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 1000; } 60%,100% { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .trace { animation: none; stroke-dashoffset: 0; } }
+</style>
+<path d="M0.0,52.0 L38.0,52.0 L46.0,47.8 L54.0,52.0 L64.0,52.0 L68.0,57.6 L74.0,25.4 L80.0,63.2 L86.0,52.0 L104.0,52.0 L116.0,45.0 L128.0,52.0 L220.0,52.0 L238.0,52.0 L246.0,47.8 L254.0,52.0 L264.0,52.0 L268.0,57.6 L274.0,25.4 L280.0,63.2 L286.0,52.0 L304.0,52.0 L316.0,45.0 L328.0,52.0 L420.0,52.0 L438.0,52.0 L446.0,47.8 L454.0,52.0 L464.0,52.0 L468.0,57.6 L474.0,25.4 L480.0,63.2 L486.0,52.0 L504.0,52.0 L516.0,45.0 L528.0,52.0 L620.0,52.0 L638.0,52.0 L646.0,47.8 L654.0,52.0 L664.0,52.0 L668.0,57.6 L674.0,25.4 L680.0,63.2 L686.0,52.0 L704.0,52.0 L716.0,45.0 L728.0,52.0 L820.0,52.0 L838.0,52.0 L846.0,47.8 L854.0,52.0 L864.0,52.0 L868.0,57.6 L874.0,25.4 L880.0,63.2 L886.0,52.0 L904.0,52.0 L916.0,45.0 L928.0,52.0 L1020.0,52.0 L1200.0,52.0" fill="none" stroke="#E4E2DC" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M0.0,52.0 L38.0,52.0 L46.0,47.8 L54.0,52.0 L64.0,52.0 L68.0,57.6 L74.0,25.4 L80.0,63.2 L86.0,52.0 L104.0,52.0 L116.0,45.0 L128.0,52.0 L220.0,52.0 L238.0,52.0 L246.0,47.8 L254.0,52.0 L264.0,52.0 L268.0,57.6 L274.0,25.4 L280.0,63.2 L286.0,52.0 L304.0,52.0 L316.0,45.0 L328.0,52.0 L420.0,52.0 L438.0,52.0 L446.0,47.8 L454.0,52.0 L464.0,52.0 L468.0,57.6 L474.0,25.4 L480.0,63.2 L486.0,52.0 L504.0,52.0 L516.0,45.0 L528.0,52.0 L620.0,52.0 L638.0,52.0 L646.0,47.8 L654.0,52.0 L664.0,52.0 L668.0,57.6 L674.0,25.4 L680.0,63.2 L686.0,52.0 L704.0,52.0 L716.0,45.0 L728.0,52.0 L820.0,52.0 L838.0,52.0 L846.0,47.8 L854.0,52.0 L864.0,52.0 L868.0,57.6 L874.0,25.4 L880.0,63.2 L886.0,52.0 L904.0,52.0 L916.0,45.0 L928.0,52.0 L1020.0,52.0 L1200.0,52.0" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0;0" keyTimes="0;.6;1" calcMode="spline" keySplines=".6 0 .3 1;0 0 1 1" dur="6s" repeatCount="indefinite"/></path>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="SSAA Sparse Attention">
+<defs>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E11D48"/><stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="1" cy="0" r=".9">
+    <stop offset="0" stop-color="#E11D48" stop-opacity=".13"/><stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="598" height="318" rx="18" fill="#FFFFFF" stroke="#E4E2DC" stroke-width="1.5"/>
+<rect x="1" y="1" width="598" height="318" rx="18" fill="url(#glow)"/>
+<rect x="36" y="1" width="220" height="3" fill="url(#bar)"/>
+<text x="36" y="50" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#E11D48">RESEARCH · LANGUAGE MODELS</text>
+<text x="564" y="52" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#57606A">↗</text>
+<text x="35" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="750" letter-spacing="-.4" fill="#0F172A">SSAA Sparse Attention</text>
+<text x="36" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">Attention conditioned on document structure.</text><text x="36" y="153" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">Trained on arXiv CS, it transfers better to</text><text x="36" y="178" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#57606A">PubMed than content-only attention.</text>
+<text x="36" y="236" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-size="26" font-weight="800" fill="#E11D48">−12.3%</tspan><tspan dx="12" font-size="14" fill="#57606A">PubMed perplexity vs. content-only</tspan></text>
+<rect x="36.0" y="266" width="77.2" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="74.6" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">PyTorch</text><rect x="121.2" y="266" width="113.8" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="178.2" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">Transformers</text><rect x="243.1" y="266" width="106.5" height="28" rx="14.0" fill="#57606A" fill-opacity="0.10" stroke="#57606A" stroke-opacity="0.55"/><text x="296.3" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#57606A">206M params</text>
+</svg>

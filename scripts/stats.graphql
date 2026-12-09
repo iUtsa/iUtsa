@@ -1,0 +1,3 @@
+query($login:String!){ user(login:$login){ name followers{totalCount}
+ repositories(ownerAffiliations:OWNER,isFork:false,first:100,privacy:PUBLIC){ totalCount nodes{ name stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}} } }
+ contributionsCollection{ contributionCalendar{totalContributions} totalCommitContributions totalPullRequestContributions totalIssueContributions totalRepositoriesWithContributedCommits restrictedContributionsCount } } }
